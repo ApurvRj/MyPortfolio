@@ -61,7 +61,7 @@ window.PORTFOLIO_CAREER = {
         { name: 'Java', context: 'professional' },
         { name: 'TypeScript', context: 'project' },
         { name: 'JavaScript', context: 'project' },
-        { name: 'Python', context: 'exploring' },
+        { name: 'Python', context: 'project' },
         { name: 'SQL', context: 'professional' }
       ]
     },
@@ -81,6 +81,7 @@ window.PORTFOLIO_CAREER = {
       category: 'Backend Development',
       icon: 'server',
       items: [
+        { name: 'FastAPI (Python)', context: 'project' },
         { name: 'Node.js', context: 'project' },
         { name: 'Next.js Route Handlers', context: 'project' },
         { name: 'REST APIs', context: 'professional' },
@@ -115,7 +116,8 @@ window.PORTFOLIO_CAREER = {
       icon: 'sparkles',
       items: [
         { name: 'Retrieval-Augmented Generation (RAG)', context: 'project' },
-        { name: 'LangChain (JS)', context: 'project' },
+        { name: 'LangGraph (stateful agents)', context: 'project' },
+        { name: 'LangChain (JS & Python)', context: 'project' },
         { name: 'HuggingFace Inference', context: 'project' },
         { name: 'Embeddings & vector search', context: 'project' },
         { name: 'LLM structured extraction (OpenAI / Gemini)', context: 'project' },
@@ -127,7 +129,7 @@ window.PORTFOLIO_CAREER = {
       icon: 'brain-circuit',
       items: [
         { name: 'Sentence embeddings (MiniLM)', context: 'project' },
-        { name: 'Semantic search & reranking', context: 'exploring' },
+        { name: 'Hybrid search (pgvector + FTS)', context: 'project' },
         { name: 'Recommendation systems', context: 'exploring' },
         { name: 'Model evaluation & A/B testing', context: 'exploring' }
       ]

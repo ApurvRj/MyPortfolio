@@ -5,5 +5,6 @@
  * ------------------------------------------------------------------------- */
 window.PORTFOLIO_PROJECTS = [
   window.PORTFOLIO_PROJECT_KARMAVRITI,
-  window.PORTFOLIO_PROJECT_SUTRA
+  window.PORTFOLIO_PROJECT_SUTRA,
+  window.PORTFOLIO_PROJECT_DEPLOYDOCTOR
 ].filter(Boolean);

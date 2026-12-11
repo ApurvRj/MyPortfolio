@@ -60,8 +60,8 @@
   /* ------------------------------------------------------------ metrics -- */
   set('metrics', UI.metricStrip([
     { value: '3+ yrs', label: 'Enterprise commerce delivery', note: 'Infosys · Becton Dickinson' },
-    { value: '2', label: 'Shipped full-stack products', note: 'Live on Vercel' },
-    { value: '1', label: 'GenAI product in production', note: 'RAG + pgvector' },
+    { value: '3', label: 'Shipped full-stack & AI products', note: 'Live on Vercel' },
+    { value: '2', label: 'GenAI & agentic products live', note: 'LangGraph · RAG · pgvector' },
     { value: '2028', label: 'MBA, IIT Patna', note: 'GenAI & Product Management' }
   ]));
 

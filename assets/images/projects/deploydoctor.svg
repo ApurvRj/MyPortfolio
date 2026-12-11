@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="DeployDoctor project thumbnail">
+  <defs>
+    <linearGradient id="ddbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141a28"/><stop offset="0.55" stop-color="#111318"/><stop offset="1" stop-color="#0c0e12"/>
+    </linearGradient>
+    <linearGradient id="ddbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7bd0ff"/><stop offset="0.5" stop-color="#8083ff"/><stop offset="1" stop-color="#4edea3"/>
+    </linearGradient>
+    <radialGradient id="ddglow" cx="0.78" cy="0.22" r="0.62">
+      <stop offset="0" stop-color="#7bd0ff" stop-opacity="0.35"/><stop offset="1" stop-color="#7bd0ff" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .ttl { font-family:'Inter','Segoe UI',sans-serif; font-weight:700; fill:#e2e2e8; }
+      .sub { font-family:'Inter','Segoe UI',sans-serif; fill:#c7c4d7; }
+      .mono{ font-family:'JetBrains Mono','Consolas',monospace; fill:#7bd0ff; }
+      .mono2{ font-family:'JetBrains Mono','Consolas',monospace; fill:#4edea3; }
+      .mono3{ font-family:'JetBrains Mono','Consolas',monospace; fill:#c0c1ff; }
+      .card{ fill:rgba(26,28,32,0.9); stroke:rgba(255,255,255,0.10); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#ddbg)"/>
+  <rect width="1200" height="675" fill="url(#ddglow)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#ddbar)"/>
+
+  <g transform="translate(64,54)">
+    <rect x="0" y="0" width="30" height="30" rx="8" fill="#1e2024" stroke="rgba(123,208,255,0.35)"/>
+    <path d="M8 15 H12 L14 9 L17 21 L19 15 H23" stroke="#4edea3" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono" x="44" y="20" font-size="14" letter-spacing="1.4">DEPLOYDOCTOR</text>
+  </g>
+
+  <text class="ttl" x="64" y="205" font-size="50">CI/CD failure RCA,</text>
+  <text class="ttl" x="64" y="266" font-size="50">grounded by agents.</text>
+
+  <text class="sub" x="64" y="318" font-size="19">LangGraph diagnoses failed pipelines using hybrid pgvector</text>
+  <text class="sub" x="64" y="346" font-size="19">runbook search and a deterministic confidence gate.</text>
+
+  <g transform="translate(64,392)">
+    <rect class="card" x="0" y="0" width="166" height="46" rx="10"/>
+    <text class="mono3" x="16" y="29" font-size="13">LANGGRAPH</text>
+    <rect class="card" x="178" y="0" width="196" height="46" rx="10"/>
+    <text class="mono" x="194" y="29" font-size="13">21/21 BENCHMARK</text>
+    <rect class="card" x="386" y="0" width="194" height="46" rx="10"/>
+    <text class="mono2" x="402" y="29" font-size="13">SECRET REDACT</text>
+  </g>
+
+  <g transform="translate(672,126)">
+    <rect x="0" y="0" width="466" height="404" rx="16" fill="#0c0e12" stroke="rgba(255,255,255,0.12)"/>
+    <rect x="0" y="0" width="466" height="40" rx="16" fill="#1a1c20"/>
+    <circle cx="22" cy="20" r="5" fill="#ffb4ab"/><circle cx="42" cy="20" r="5" fill="#7bd0ff"/><circle cx="62" cy="20" r="5" fill="#4edea3"/>
+    <text class="mono" x="86" y="25" font-size="12">POST /diagnose · LangGraph RCA</text>
+
+    <text class="mono" x="24" y="82" font-size="12">$ parse_node: scrubbed 2 secrets · stage=deploy</text>
+    <rect x="24" y="98" width="418" height="1" fill="rgba(255,255,255,0.08)"/>
+
+    <circle cx="34" cy="128" r="5" fill="#7bd0ff"/>
+    <text class="sub" x="50" y="133" font-size="13">classify_node · 7 buckets (JSON Schema)</text>
+    <circle cx="34" cy="164" r="5" fill="#4edea3"/>
+    <text class="sub" x="50" y="169" font-size="13">retrieve_node · 1024-dim cosine + 0.15*fts</text>
+    <circle cx="34" cy="200" r="5" fill="#c0c1ff"/>
+    <text class="sub" x="50" y="205" font-size="13">diagnose_node · root_cause + yaml_patch</text>
+    <circle cx="34" cy="236" r="5" fill="#4edea3"/>
+    <text class="sub" x="50" y="241" font-size="13">confidence_gate · conf &gt;= 0.65 &amp; sim &gt;= 0.45</text>
+
+    <rect x="24" y="268" width="418" height="112" rx="10" fill="#13161c" stroke="rgba(78,222,163,0.34)"/>
+    <text class="mono2" x="40" y="295" font-size="12">AUTO-APPROVED · needs_human_review = false</text>
+    <text class="sub" x="40" y="322" font-size="13">Cited: runbooks/k8s-oom.md · incidents/137.md</text>
+    <text class="sub" x="40" y="344" font-size="13">Fix steps + YAML patch returned (or escalated</text>
+    <text class="sub" x="40" y="366" font-size="13">with clarifying questions if below threshold).</text>
+  </g>
+
+  <text class="mono" x="64" y="632" font-size="12">LANGGRAPH · GEMINI 3.5 FLASH LITE · GEMINI-EMBEDDING-001 (1024D) · FASTAPI · SUPABASE PGVECTOR · VERCEL</text>
+</svg>

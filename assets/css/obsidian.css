@@ -329,7 +329,7 @@ img { max-width: 100%; }
 .filter:hover, .filter[aria-pressed="true"] { color: var(--primary); border-color: rgba(128,131,255,.6); background: rgba(128,131,255,.08); }
 .project-count { color: var(--outline); font: 400 11px/1.4 var(--font-mono); }
 
-.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
 /* Column wrapper: one per project. `align-items: start` on .projects (plus
  * align-self here) keeps each column at its own natural height, so opening the
  * bucket list on one project never stretches the other. */
@@ -367,8 +367,9 @@ img { max-width: 100%; }
 .tag.accent { color: var(--primary); border-color: rgba(128,131,255,.32); background: rgba(128,131,255,.08); }
 .tag.green { color: var(--secondary); border-color: rgba(78,222,163,.3); background: rgba(78,222,163,.07); }
 
-.project-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; padding-top: 4px; }
-.project-actions .button { min-height: 38px; padding: 0 10px; font-size: 12px; }
+.project-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.project-actions .button { flex: 1 1 auto; min-height: 38px; padding: 0 10px; font-size: 12px; }
+
 
 /* Bucket list — future improvements under each featured project --------- */
 .bucket-list { margin-top: 16px; border-top: 1px solid var(--line); }
@@ -577,6 +578,11 @@ dialog#console::backdrop { background: rgba(6,8,12,.72); backdrop-filter: blur(3
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 /* ----------------------------------------------------------- Responsive -- */
+/* Compact desktop / large tablet: 2 project columns so cards never squeeze */
+@media (max-width: 1120px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Tablet (768px – 1023px): 8-column behaviour, metrics collapse to 2x2. */
 @media (max-width: 1023px) {
   :root { --margin: 1.5rem; }

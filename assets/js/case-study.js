@@ -60,7 +60,9 @@
     var o = project.overview || {};
     var links = '<div class="action-row">' +
       UI.action(project.live, 'Live website', 'rocket', 'button-primary') +
-      UI.action(project.github, 'GitHub repository', 'github', 'button-secondary') + '</div>';
+
+      UI.action(project.github, 'GitHub repository', 'github', 'button-secondary') +
+      (project.infoUrl ? UI.action(project.infoUrl, 'Live architecture guide', 'book-open', 'button-secondary') : '') + '</div>';
 
     var body =
       '<p class="lede">' + esc(o.introduction) + '</p>' +
@@ -196,7 +198,8 @@
       body += '<div style="margin-top:18px"><p class="micro-label" style="margin-bottom:10px">Vector storage</p>' +
         UI.codeBlock('extension', d.vector.extension, 'is-primary') +
         UI.codeBlock('documents table', d.vector.table, 'is-primary') +
-        UI.codeBlock('match_documents()', d.vector.fn, 'is-tertiary') + '</div>';
+
+        UI.codeBlock(d.vector.fnLabel || 'match_documents()', d.vector.fn, 'is-tertiary') + '</div>';
     }
     if (d.interactions && d.interactions.length) {
       body += '<div style="margin-top:18px"><p class="micro-label" style="margin-bottom:12px">Database interactions</p>' +
@@ -380,6 +383,7 @@
         '<div class="action-row">' +
           UI.action(project.live, 'Visit live website', 'rocket', 'button-primary') +
           UI.action(project.github, 'View repository', 'github', 'button-secondary') +
+          (project.infoUrl ? UI.action(project.infoUrl, 'Live /info guide', 'book-open', 'button-secondary') : '') +
         '</div>' +
       '</div><div class="case-thumb">' +
         '<img src="' + esc(project.thumbnail) + '" alt="' + esc(project.thumbnailAlt || project.name) + '" decoding="async"></div>' +
@@ -439,7 +443,10 @@
       '<span><a href="index.html#work">All projects</a> · ' + esc(P.footerNote) + '</span>';
   }
 
-  var out = renderHero() + renderVerification() + renderToc();
+
+  var out = renderHero() +
+    (project.metrics && project.metrics.length ? '<div style="margin-bottom:20px">' + UI.metricStrip(project.metrics) + '</div>' : '') +
+    renderVerification() + renderToc();
   (project.sections || []).forEach(function (entry) {
     var renderer = RENDERERS[entry.kind];
     if (!renderer) return;
