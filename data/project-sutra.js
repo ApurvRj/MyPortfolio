@@ -19,13 +19,13 @@ window.PORTFOLIO_PROJECT_SUTRA = {
   showScreenshotNote: true,
 
   tagline:
-    'A modern fashion e-commerce platform with an AI product recommendation system built with Next.js, Supabase pgvector and Razorpay.',
+    'A modern fashion e-commerce platform built with Next.js, Supabase and Razorpay.',
 
   shortDescription:
-    'A modern fashion e-commerce platform featuring an AI-powered product recommendation system (pgvector "Similar Pieces", "Complete the Look", and "Often Bought Together" cross-sells), customer accounts, shopping cart, atomic checkout and Razorpay payments.',
+    'A modern fashion e-commerce platform featuring AI-powered product recommendations (pgvector "Similar Pieces", "Complete the Look", and "Often Bought Together"), product discovery, customer accounts, shopping cart, checkout and Razorpay integration.',
 
   detailedDescription:
-    'Sūtra Atelier is a full-stack fashion e-commerce application combining an editorial storefront with an intelligent product recommendation system. Built on Next.js, Supabase PostgreSQL + pgvector, and Razorpay, it delivers vector-powered "Similar Pieces", curated and co-purchase "Complete the Look" styling, and real-time "Often Bought Together" cart recommendations alongside customer authentication, cart sync, atomic stock-locked checkout, and 6-step returns.',
+    'Sūtra Atelier is a fashion e-commerce application designed to provide customers with a modern online shopping experience. It includes product browsing, category-based navigation, AI-powered product recommendations (semantic pgvector "Similar Pieces", curated and co-purchase "Complete the Look", and cart-drawer "Often Bought Together" cross-sells), customer authentication, cart management, address and checkout workflows, and payment integration. Supabase provides authentication, database services and storage, with Razorpay integration for online payments.',
 
   live: 'https://sutra-atelier.vercel.app/',
   github: 'https://github.com/ApurvRj/sutra-atelier',
@@ -35,47 +35,35 @@ window.PORTFOLIO_PROJECT_SUTRA = {
 
   techTags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'AI Recommendations', 'Supabase + pgvector', 'PostgreSQL + RLS', 'Razorpay'],
 
-
-
-
-
-
-
-
-
-  
-
-
-
   techStack: [
     {
       group: 'Frontend',
       items: ['Next.js 15 App Router', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'lucide-react', 'framer-motion', 'jspdf (GST invoice generation)']
-  
+    },
     {
       group: 'Backend',
       items: ['Next.js Route Handlers (/api/*)', 'Server Components for SEO catalog and admin shell', 'Node.js runtime on Vercel serverless']
-  
+    },
     {
       group: 'Database',
       items: ['Supabase PostgreSQL 15', 'PostgREST with transactional RPCs', 'Row Level Security policies', 'SQL triggers for state and default-address enforcement']
-  
+    },
     {
       group: 'Authentication',
       items: ['Supabase Auth', 'Email + password registration', 'Phone OTP login (via provider configuration)', '@supabase/ssr cookie-based sessions', 'Isolated admin session cookie (sb-admin-auth-token)']
-  
+    },
     {
       group: 'Storage',
       items: ['Supabase Storage buckets: product-images, banners', 'Public read via Cloudflare CDN cache', 'Admin-only writes, 5 MB / 10 MB per-file limits']
-  
+    },
     {
       group: 'Payments',
       items: ['Razorpay order creation', 'HMAC SHA-256 signature verification', 'Asynchronous webhook handling (payment.captured, payment.failed)', 'Cash on Delivery option']
-  
+    },
     {
       group: 'Integrations',
       items: ['India Post PIN code API (server proxy)', 'Leaflet + OpenStreetMap map pin picker', 'Twilio SMS messaging service (optional)']
-  
+    },
     {
       group: 'Deployment',
       items: ['Vercel serverless, India-optimised region', 'Preview deployments on pull requests, production on main', 'CI: npm run typecheck, npm run lint, npm run build']
@@ -109,7 +97,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
       'Transactional email/SMS order notifications and external carrier integrations depend on third-party API credentials.',
       'Guest demo checkout is a local UI-testing flow only. It is not a real payment transaction, not a database-backed order, and not a real stock reservation.'
     ]
-
+  },
 
   overview: {
     introduction:
@@ -130,7 +118,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
     ],
     solution:
       'A single Next.js 15 App Router deployment on Vercel serves the storefront, the customer portal and the admin console, with Supabase providing Postgres, Auth and object storage. Prices, discounts and stock are always recomputed on the server: order creation goes through one transactional create_order RPC that locks variant rows, re-derives the subtotal from database prices, deducts stock and writes the order, its items and its first status row together.'
-
+  },
 
   features: [
     { title: 'Editorial storefront', detail: 'A server-rendered home page, category headers and campaign banners give the brand an editorial feel while keeping first paint fast and the markup indexable.' },
@@ -169,11 +157,11 @@ window.PORTFOLIO_PROJECT_SUTRA = {
       'Customer orders and the return lifecycle are stored and progressed independently, so historical order records stay intact while a return is in flight.',
       'All order totals, discounts and inventory counts are authoritatively evaluated on the server; the client is never trusted for money or stock.'
     ],
-
+    diagram: {
       src: 'assets/diagrams/sutra-atelier-system-design.svg',
       alt: 'Sūtra Atelier system design: client layer, Next.js application layer on Vercel, Supabase, Razorpay and third-party APIs'
     }
-
+  },
 
   workflows: {
     auth: {
@@ -190,7 +178,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
         { title: 'Admin session', detail: 'Admin authentication uses its own cookie namespace (sb-admin-auth-token) and its own browser and server clients, so a customer session can never be mistaken for an admin session. Admin handlers then check is_admin = true on the profile.' },
         { title: 'Admin resilience', detail: 'The admin console tries the service-role client first and falls back to the authenticated session client inside try/catch, so a partial backend outage degrades the dashboard instead of returning a 500.' }
       ]
-  
+    },
 
     'cart-checkout': {
       title: 'Cart and checkout workflow',
@@ -209,7 +197,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
       ],
       note:
         'The guest demo checkout on the public site is a local UI-testing flow. It exercises the interface without creating a real payment transaction, a database-backed order or a real stock reservation.'
-  
+    },
 
     payments: {
       title: 'Payment integration',
@@ -226,7 +214,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
       note:
         'Live payment capture depends on Razorpay keys and the webhook secret being present in the production environment. Treat the gateway path as implemented and configuration-dependent rather than verified in the public deployment.'
     }
-
+  },
 
   database: {
     summary:
@@ -262,12 +250,12 @@ window.PORTFOLIO_PROJECT_SUTRA = {
         'Deduct stock from product_variants.',
         'Insert the orders row, bulk insert order_items, and record the initial order_status_history entry.'
       ]
-  
+    },
     triggers: [
       { name: 'update_default_address', detail: 'Flips the previous default address to false when a new default is designated, so exactly one default always exists.' },
       { name: 'enforce_order_state_transition', detail: 'Rejects invalid jumps in the order lifecycle, for example from delivered back to packed.' }
     ]
-
+  },
 
   security: {
     summary:
@@ -291,7 +279,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
       'Stock restoration and refund payouts should be wrapped in fully transactional workflows with idempotency keys.',
       'A customer address and order privacy review is pending, including retention and data-minimisation rules.'
     ]
-
+  },
 
   deployment: {
     summary:
@@ -304,7 +292,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
       { title: 'Pipelines', detail: 'Pull requests produce Vercel preview deployments; commits merged to main produce production deployments. Pre-flight verification runs npm run typecheck, npm run lint and npm run build.' },
       { title: 'Operational note', detail: 'On the Vercel Hobby plan a private repository rejects automatic deployments when the commit author does not own the Vercel account, so collaborator work is merged under the owner Git credentials or deployed through GitHub Actions with a personal token.' }
     ]
-
+  },
 
   challenges: [
     { issue: 'Selling the same last piece twice.', area: 'Inventory integrity',
@@ -385,7 +373,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
         'Refund details such as UPI or bank accounts must never be used as a signal.',
         'Hard rules must be 100% accurate: no out-of-stock, wrong-size or already-purchased items in a recommendation row.'
       ]
-  
+    },
 
     proposedArchitecture: {
       summary:
@@ -400,17 +388,17 @@ window.PORTFOLIO_PROJECT_SUTRA = {
         { n: '07', title: 'Serving route', detail: 'One read-only, cached API route returns the diversified, capped list. It fails soft: on error or timeout the page renders a curated fallback list instead of an empty row.' },
         { n: '08', title: 'Measurement', detail: 'Impressions, clicks and add-to-bag rate are compared against a small holdout group that sees no recommendations, so lift is measured rather than assumed.' }
       ],
-  
+      diagram: {
         src: 'assets/diagrams/sutra-atelier-recommendation-architecture.svg',
         alt: 'Proposed recommendation architecture: behaviour collection, Supabase storage, feature preparation, pgvector index, candidate generation, ranking, serving route, measurement',
         caption: 'Proposed future architecture — planned work, not implemented today.'
-    
+      },
       boundaries: [
         'Customer and admin sessions are unchanged; the recommendation layer never touches session handling.',
         'Refund and payout data is out of scope and must never be a signal.',
         'Recommendations are additive: if the route is disabled, the storefront behaves exactly as it does today.'
       ]
-  
+    },
 
     roadmap: [
       { phase: 'Phase 0', title: 'Foundations', completed: true, detail: 'Add the behaviour events table and anonymous ID, clean up product attributes (fabric, weave, colour, occasion), and let admins pair pieces for "complete the look".' },
@@ -428,7 +416,7 @@ window.PORTFOLIO_PROJECT_SUTRA = {
       { risk: 'Brand feel', detail: 'A few well-chosen pieces suit a luxury store better than endless carousels, so administrators need a way to pin or block items.' },
       { risk: 'Limited stock', detail: 'Limited-run pieces sell out, and recommending a sold-out item frustrates shoppers, so recommendations must always filter on live stock.' }
     ]
-
+  },
 
   /* Ordered case-study outline. `kind` selects the renderer; `id` binds a
    * section to a workflow entry where one exists. */
