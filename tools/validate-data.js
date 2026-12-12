@@ -27,7 +27,7 @@ function needFile(rel, msg) {
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 ['data/profile.js', 'data/career.js', 'data/project-karmavriti.js',
- 'data/project-sutra.js', 'data/project-deploydoctor.js', 'data/projects.js'].forEach(function (f) {
+ 'data/project-sutra.js', 'data/project-deploydoctor.js', 'data/project-migratemate.js', 'data/projects.js'].forEach(function (f) {
   try {
     vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
   } catch (e) {
@@ -72,8 +72,8 @@ if (CAREER) {
 const RENDERER_KINDS = ['overview', 'features', 'stack', 'architecture', 'workflow',
   'database', 'security', 'deployment', 'challenges', 'future', 'proposed', 'roadmap'];
 const PROJECTS = W.PORTFOLIO_PROJECTS;
-need(Array.isArray(PROJECTS) && PROJECTS.length === 3,
-  'window.PORTFOLIO_PROJECTS should contain 3 projects');
+need(Array.isArray(PROJECTS) && PROJECTS.length === 4,
+  'window.PORTFOLIO_PROJECTS should contain 4 projects');
 
 (PROJECTS || []).forEach(function (project) {
   const id = project.slug || project.name || '<unknown>';
