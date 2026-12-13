@@ -27,6 +27,7 @@ window.PORTFOLIO_PROJECT_DESIGNLENS = {
 
   live: 'https://design-lens-omega.vercel.app/',
   infoUrl: 'https://design-lens-omega.vercel.app/info.html',
+  github: 'https://github.com/ApurvRj/DesignLens',
 
   thumbnail: 'assets/images/projects/designlens.svg',
   thumbnailAlt: 'DesignLens — AI low-level design visualizer and architecture review studio',
