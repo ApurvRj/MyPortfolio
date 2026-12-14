@@ -1,10 +1,11 @@
 /* ---------------------------------------------------------------------------
  * data/project-sutra.js
- * Second featured project — full-stack e-commerce case study.
+ * Second featured project — full-stack handloom e-commerce case study.
  *
- * Source of truth: the "Sūtra Atelier System Design Specification" (v2.0.0)
- * and the product-recommendation planning documents supplied in this
- * workspace. Anything under `future` is explicitly NOT implemented today.
+ * Source of truth: Sūtra Atelier README & System Design Specification
+ * (inspected 2026-12-14) supplied directly in this workspace. Implemented
+ * behavior is strictly separated from Section 15 hardening priorities and
+ * Section 17 roadmap evolution.
  * ------------------------------------------------------------------------- */
 window.PORTFOLIO_PROJECT_SUTRA = {
   slug: 'sutra-atelier',
@@ -19,421 +20,459 @@ window.PORTFOLIO_PROJECT_SUTRA = {
   showScreenshotNote: true,
 
   tagline:
-    'A modern fashion e-commerce platform built with Next.js, Supabase and Razorpay.',
+    'A Next.js 15 App Router Indian handloom storefront with transactional Supabase commerce, Razorpay checkout, Discovery Swipe Deck, and personalized recommendations.',
 
   shortDescription:
-    'A modern fashion e-commerce platform featuring AI-powered product recommendations (pgvector "Similar Pieces", "Complete the Look", and "Often Bought Together"), product discovery, customer accounts, shopping cart, checkout and Razorpay integration.',
+    'A modern Indian handloom e-commerce platform featuring an interactive Discovery Swipe Deck, attribute-based Similar Pieces, Complete the Look pairings, Frequently Bought Together bundles, customer accounts, atomic checkout and Razorpay payments.',
 
   detailedDescription:
-    'Sūtra Atelier is a fashion e-commerce application designed to provide customers with a modern online shopping experience. It includes product browsing, category-based navigation, AI-powered product recommendations (semantic pgvector "Similar Pieces", curated and co-purchase "Complete the Look", and cart-drawer "Often Bought Together" cross-sells), customer authentication, cart management, address and checkout workflows, and payment integration. Supabase provides authentication, database services and storage, with Razorpay integration for online payments.',
+    'Sūtra Atelier is a full-stack Indian handloom storefront built with Next.js 15 App Router, React 19, TypeScript, Supabase, and Razorpay. Derived from the Stitch Warm Editorial Atelier visual system, it pairs server-rendered catalog and editorial pages with transactional order creation (create_order RPC), isolated customer/admin sessions, and a multi-stage Product Recommendation & Discovery Engine—complete with interactive swiping (/swipe), attribute-overlap Similar Pieces, curated Complete the Look pairings, co-purchase bundles, and consent-gated behavioural telemetry.',
 
   live: 'https://sutra-atelier.vercel.app/',
   github: 'https://github.com/ApurvRj/sutra-atelier',
 
   thumbnail: 'assets/images/projects/sutra-atelier.svg',
-  thumbnailAlt: 'Sūtra Atelier — fashion e-commerce storefront',
+  thumbnailAlt: 'Sūtra Atelier — Indian handloom e-commerce storefront',
 
-  techTags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'AI Recommendations', 'Supabase + pgvector', 'PostgreSQL + RLS', 'Razorpay'],
+  techTags: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Recommendations Engine', 'Supabase + RLS', 'Razorpay'],
 
   techStack: [
     {
-      group: 'Frontend',
-      items: ['Next.js 15 App Router', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'lucide-react', 'framer-motion', 'jspdf (GST invoice generation)']
+      group: 'Frontend & UI',
+      items: ['Next.js 15 App Router', 'React 19', 'TypeScript (strict mode)', 'Tailwind CSS 4 + globals/theme tokens', 'lucide-react', 'jsPDF (GST invoice download)']
     },
     {
-      group: 'Backend',
-      items: ['Next.js Route Handlers (/api/*)', 'Server Components for SEO catalog and admin shell', 'Node.js runtime on Vercel serverless']
+      group: 'Backend & Caching',
+      items: ['Next.js Route Handlers (src/app/api/*)', 'Server Components for dynamic catalog & SEO', '60s in-memory server catalog cache', '5m client sessionStorage catalog index']
     },
     {
-      group: 'Database',
-      items: ['Supabase PostgreSQL 15', 'PostgREST with transactional RPCs', 'Row Level Security policies', 'SQL triggers for state and default-address enforcement']
+      group: 'Recommendation & Discovery',
+      items: ['Personalized & Phase 1 baseline feed (/api/recommendations)', 'Interactive DiscoverySwipe (/swipe, /discover)', 'Attribute-overlap Similar Pieces (/api/products/[slug]/similar)', 'Curated & weave Complete the Look (/api/pairings/[slug])', 'Frequently Bought Together (10% bundle off)']
     },
     {
-      group: 'Authentication',
-      items: ['Supabase Auth', 'Email + password registration', 'Phone OTP login (via provider configuration)', '@supabase/ssr cookie-based sessions', 'Isolated admin session cookie (sb-admin-auth-token)']
+      group: 'Database & Telemetry',
+      items: ['Supabase PostgreSQL (18 commerce + telemetry tables)', 'Transactional create_order RPC (FOR UPDATE row locks)', 'Row Level Security (owner + admin scoped)', 'Status-transition trigger + check constraints']
     },
     {
-      group: 'Storage',
-      items: ['Supabase Storage buckets: product-images, banners', 'Public read via Cloudflare CDN cache', 'Admin-only writes, 5 MB / 10 MB per-file limits']
+      group: 'Identity & Privacy',
+      items: ['Supabase Auth (email/password + phone OTP)', 'sb-customer-auth-token & Bearer token auth (getCustomerUser)', 'Isolated sb-admin-auth-token + requireAdminUser', 'PrivacyConsentModal + /api/privacy/consent gating']
     },
     {
-      group: 'Payments',
-      items: ['Razorpay order creation', 'HMAC SHA-256 signature verification', 'Asynchronous webhook handling (payment.captured, payment.failed)', 'Cash on Delivery option']
+      group: 'Storage & Payments',
+      items: ['Supabase Storage: product-images (5 MB) & banners (10 MB)', 'Razorpay Node SDK (UPI, cards, netbanking) + COD', 'HMAC checkout signature verification (/api/payments/verify)', 'Server-to-server webhook (/api/payments/webhook)']
     },
     {
-      group: 'Integrations',
-      items: ['India Post PIN code API (server proxy)', 'Leaflet + OpenStreetMap map pin picker', 'Twilio SMS messaging service (optional)']
+      group: 'Optional Integrations',
+      items: ['Twilio / MSG91 SMS notifications & phone OTP', 'Google Analytics (NEXT_PUBLIC_GA_ID)', 'Back-in-stock waitlist notifications (src/lib/notifications.ts)']
     },
     {
-      group: 'Deployment',
-      items: ['Vercel serverless, India-optimised region', 'Preview deployments on pull requests, production on main', 'CI: npm run typecheck, npm run lint, npm run build']
+      group: 'Deployment & CI',
+      items: ['Vercel auto-deploy on main + PR previews', 'GitHub Actions (.github/workflows/ci.yml): lint, typecheck, build', 'Supabase CLI migrations (supabase db push)', 'Seed script (npm run seed)']
     }
   ],
 
   metrics: [
-    { label: 'Storefront pages', value: '10+', note: 'Shop, category, product, content' },
-    { label: 'Transactional RPCs', value: '1 atomic', note: 'create_order locks stock' },
-    { label: 'Order states', value: '7', note: 'enforced by trigger' },
-    { label: 'Return stages', value: '6', note: 'separate from orders' }
+    { label: 'Core Tables', value: '18', note: 'Commerce, telemetry & waitlist' },
+    { label: 'Recommendation APIs', value: '5 routes', note: 'Feed, swipe, similar, pairings, FBT' },
+    { label: 'Order Integrity', value: 'FOR UPDATE', note: 'create_order RPC locks variants' },
+    { label: 'Local Testing', value: 'SA-DEMO', note: 'DEMO_CHECKOUT dev UI flow' }
   ],
 
-  /* Verification status — kept explicit so the case study never overstates
-   * what is running in the live deployment. */
   verification: {
-    heading: 'Verification status',
+    heading: 'Verification status & deployment boundaries',
     note:
-      'This case study is written from the Sūtra Atelier system design specification and the project documentation supplied for this portfolio. Live production services depend on environment configuration and provider approval, so they are described as implemented-or-configured, never as independently verified in the public deployment.',
+      'Written directly from the Sūtra Atelier README and System Design Specification (2026-12-14). Features without configured third-party keys fall back gracefully to the embedded local catalog (src/lib/products.ts), while live OTP, payments, and Section 15 hardening items remain configuration- or priority-dependent.',
     verified: [
-      'Documented system design covering architecture, data model, API surface, RLS policies and deployment.',
-      'Commerce data model: profiles, addresses, products, product_variants, orders, order_items, order_status_history, events.',
-      'Transactional order creation via the create_order RPC with pessimistic stock locking.',
-      'Row Level Security policies on customer-owned and admin-owned tables.',
-      'AI Recommendation pipeline: pgvector semantic similarity for "Similar Pieces", curated & co-purchase "Complete the Look" pairing, and "Often Bought Together" cart drawer cross-sells.',
-      'Production hardening: Server-validated authorization on administrative handlers, audit logging, and transactional stock restoration workflows.'
+      'Complete App Router architecture across customer routes (/, /shop, /sale, /category/[slug], /products/[slug], /swipe, /discover, /address, /cart, /checkout, /track, /account, /wishlist, /returns) and /admin.',
+      'Isolated customer (sb-customer-auth-token) and admin (sb-admin-auth-token + requireAdminUser) session namespaces with Bearer fallback in server-auth.ts.',
+      'Multi-stage Product Recommendation & Discovery Engine implemented without external ML servers: DiscoverySwipe, Complete the Look, Similar Pieces (attribute overlap), Frequently Bought Together, return-rate penalties, and Diversity Capping.',
+      'Explicit opt-in/opt-out PrivacyConsentModal persisted to profiles.privacy_consent and enforced across /api/events, /api/swipes, and /api/recommendations.',
+      '18 documented PostgreSQL tables, RLS policies, transactional create_order RPC, and Storage buckets (product-images 5 MB, banners 10 MB).'
     ],
     pending: [
-      'Phone OTP and SMS delivery require a configured messaging provider in the deployment environment; treat OTP as implemented-but-configuration-dependent rather than verified live.',
-      'Online payments require Razorpay key, secret and webhook secret to be present in the production environment; treat live payment capture as configuration-dependent.',
-      'Transactional email/SMS order notifications and external carrier integrations depend on third-party API credentials.',
-      'Guest demo checkout is a local UI-testing flow only. It is not a real payment transaction, not a database-backed order, and not a real stock reservation.'
+      'Live phone OTP (/api/auth/otp) and SMS notifications depend on configured Twilio or MSG91 credentials in the environment.',
+      'Live Razorpay capture requires RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, and RAZORPAY_WEBHOOK_SECRET in Vercel project settings.',
+      'DEMO_CHECKOUT=true is strictly a local dev UI simulation producing SA-DEMO browser-storage records—ignored in production builds.',
+      'Section 15 security hardening items (credential rotation confirmation, fail-fast service-role check, auditing all legacy admin handlers, removing direct-table order fallback, payment idempotency, and broader rate limiting) remain open priorities.'
     ]
   },
 
   overview: {
     introduction:
-      'Sūtra Atelier is a modern digital flagship for artisanal Indian handloom and ready-to-wear. The platform pairs an editorial luxury storefront with an order management, inventory control and customer returns engine behind it.',
+      'Sūtra Atelier is a considered Indian handloom digital flagship built with Next.js App Router, React 19, TypeScript, Supabase, and Razorpay. Designed around the Warm Editorial Atelier system from Stitch, it combines calm luxury editorial storytelling with transactional order management, isolated customer/admin auth, and a consent-aware Product Recommendation & Discovery Engine.',
     problem:
-      'Small luxury labels need the operational depth of an enterprise commerce platform — stock that is accurate per size, orders that cannot be tampered with on the client, returns that do not corrupt order history, and a storefront that still feels calm and editorial — without the cost and weight of a conventional commerce suite.',
+      'Independent handloom labels need accurate per-variant stock locking, tamper-proof server pricing, isolated return tracking, and personalized garment discovery—without the heavy infrastructure footprint of a separate ML microservice or enterprise commerce suite. Meanwhile, reviewers and stakeholders also need the storefront UI to remain inspectable when external keys are absent.',
     users: [
-      'Shoppers browsing and buying handloom and ready-to-wear pieces on mobile.',
-      'Returning customers tracking orders and returns from a customer portal.',
-      'Store administrators managing catalog, inventory, orders, coupons and returns.'
+      'Shoppers discovering handloom garments via editorial pages, category filters, search, or the card-based Discovery Swipe Deck (/swipe).',
+      'Authenticated customers managing up to 5 delivery addresses (/address), tracking orders, downloading jsPDF GST invoices, submitting reviews, and initiating returns.',
+      'Store administrators managing catalog SKUs, orders, curated "Complete the Look" pairings (/api/admin/pairings), back-in-stock waitlists, recommender funnels (/api/admin/recommender), and audit logs.'
     ],
     objectives: [
-      'Deliver fast, server-rendered editorial product pages with responsive client interactivity.',
-      'Provide a checkout pipeline with real-time stock locking, coupon application and Razorpay or COD support.',
-      'Keep a strictly separated, tamper-proof return and refund workflow with secure capture of payout details.',
-      'Degrade gracefully: if backend services are unavailable, catalog browsing falls back to an embedded collection.',
-      'Strictly segregate administrative authority from customer accounts using isolated token cookies and server-side role validation.'
+      'Serve a dynamic server-rendered storefront that degrades seamlessly to src/lib/products.ts when Supabase keys are absent.',
+      'Enforce strict separation between customer sessions (sb-customer-auth-token, rejecting is_admin = true) and admin sessions (sb-admin-auth-token + requireAdminUser).',
+      'Protect stock and totals at checkout with the create_order Postgres RPC locking variant rows (FOR UPDATE) and recomputing prices and coupons server-side.',
+      'Deliver zero-infrastructure product recommendations—Discovery Swipe, Complete the Look, Similar Pieces, and Frequently Bought Together—gated explicitly by customer privacy consent.'
     ],
     solution:
-      'A single Next.js 15 App Router deployment on Vercel serves the storefront, the customer portal and the admin console, with Supabase providing Postgres, Auth and object storage. Prices, discounts and stock are always recomputed on the server: order creation goes through one transactional create_order RPC that locks variant rows, re-derives the subtotal from database prices, deducts stock and writes the order, its items and its first status row together.'
+      'A single Next.js 15 App Router deployment on Vercel backed by Supabase Auth, PostgreSQL, and Storage plus Razorpay. Customer shopping flows synchronize browser cart state (sutra-cart) and address choices (/address) cleanly with Postgres, while the recommendation subsystem blends attribute scoring (inferWeaveAndOccasion), order co-occurrence, swipe affinities, return-rate penalties, and layered 60s/5m caching.'
   },
 
   features: [
-    { title: 'Editorial storefront', detail: 'A server-rendered home page, category headers and campaign banners give the brand an editorial feel while keeping first paint fast and the markup indexable.' },
-    { title: 'Product discovery', detail: 'Category-based navigation, featured and sale collections, product listing with filters, keyword search and product detail pages with size and colour variants.' },
-    { title: 'Product detail experience & AI recommendations', detail: 'Variant-aware pricing, per-size stock visibility, image gallery, fabric and care information, add-to-bag / wishlist actions, plus intelligent AI-driven modules: "Similar Pieces" powered by semantic vector embeddings (pgvector) and an admin-curated / co-purchase "Complete the Look" pairing engine.' },
-    { title: 'Shopping bag & "Often bought together"', detail: 'A mini bag drawer for quick edits with guest-to-customer database synchronization, enhanced with an "Often Bought Together" cross-sell module derived from co-purchase order signals.' },
-    { title: 'Wishlist', detail: 'Saved pieces stored per customer in the wishlist_items table and surfaced in the customer portal.' },
-    { title: 'Customer accounts', detail: 'Registration with email and password, phone-number identifier resolution, profile management and a portal covering order history and return tracking.' },
-    { title: 'Address management', detail: 'Up to five saved addresses with 6-digit Indian postal-code validation, a Leaflet map pin picker, and a trigger that keeps exactly one default address.' },
-    { title: 'Checkout', detail: 'Address selection, coupon validation, server-recalculated totals, Razorpay or Cash on Delivery, and an order confirmation step with an order number.' },
-    { title: 'Order tracking', detail: 'Seven order states from payment_pending through placed, packed, shipped, out_for_delivery and delivered, with cancellation and a status history timeline.' },
-    { title: 'Returns and refunds', detail: 'A six-step return workflow kept separate from the order lifecycle, with a seven-day post-delivery eligibility window and secure capture of UPI or bank payout details.' },
-    { title: 'GST invoice', detail: 'Order invoices are generated as PDFs with GST details and streamed from the orders API.' },
-    { title: 'Content pages', detail: 'Editorial content pages backed by the banners bucket for lookbooks and campaign imagery.' },
-    { title: 'Admin console', detail: 'A server-rendered admin console with an inventory watch list, recent orders, order and return lifecycle actions, and CRUD for products, categories, paired looks and coupons.' }
+    {
+      title: 'Warm Editorial storefront & catalog fallback',
+      detail: 'Server-rendered / home page merges active Supabase products and falls back cleanly to src/lib/products.ts with a 60s server TTL (server-catalog-cache.ts) and 5m client sessionStorage index (client-catalog-cache.ts), keeping browsing resilient without environment keys.'
+    },
+    {
+      title: 'Interactive Discovery Swipe Deck (/swipe & /discover)',
+      detail: 'DiscoverySwipe (src/components/discovery-swipe.tsx) powers both the homepage deck and dedicated /swipe & /discover routes. Right/left swipes record to POST /api/swipes, optimistically update localStorage (sutra-wishlist / sutra-swipes), sync authenticated likes to wishlist_items, and trigger background feed refreshes.'
+    },
+    {
+      title: 'Personalized & Phase 1 baseline recommendations (/api/recommendations)',
+      detail: 'Supports strategy=new_arrivals and strategy=popular_in_category baselines alongside personalized ranking: combines past order category affinity (+3.0), wishlist & liked swipes (+2.5 category, +2.0 fabric), festive/fabric boosts, a capped return-rate penalty from return_details (-min(3.0, returnCount * 0.50)), per-device hashing (sutra-device-id) for guests, and diversity capping (max 2 per category).',
+      codeLabel: '/api/recommendations scoring weights',
+      code:
+        'score += past_orders_cat (+3.0) + wishlist_or_liked_swipes (cat +2.5, fabric +2.0)\n' +
+        'score += guest_device_hash (hashScore * 3.5) - min(3.0, returnCount * 0.50)'
+    },
+    {
+      title: 'Attribute-based Similar Pieces (/api/products/[slug]/similar)',
+      detail: 'Scores active catalog items against the viewed piece using structured weave and occasion enrichment (inferWeaveAndOccasion in src/lib/products.ts), normalizing scores to 0.65–0.98 with human-readable match_reason labels.',
+      codeLabel: 'Similar Pieces attribute overlap',
+      code:
+        'category (+3.0) + matching fabric (+3.5) or yarn family (+2.5)\n' +
+        '+ weave (+2.0) + occasion (+1.5) + price proximity < INR 1,000 (+1.0)'
+    },
+    {
+      title: 'Complete the Look & Frequently Bought Together',
+      detail: 'Complete the Look (/api/pairings/[slug]) follows a 3-tier cascade: (1) admin-curated product_pairings, (2) editorial DEFAULT_CURATED_PAIRS, and (3) algorithmic complementary weaves. Frequently Bought Together mines multi-item baskets in order_items (with category companion fallback) and calculates a 10% bundle discount preview.'
+    },
+    {
+      title: 'Privacy consent gating & back-in-stock waitlist',
+      detail: 'PrivacyConsentModal (src/components/privacy-consent-modal.tsx) saves accepted/rejected preference to profiles.privacy_consent and auth user_metadata via /api/privacy/consent. Rejecting suppresses /api/events, /api/swipes tracking, and personal affinity scoring. Sold-out sizes offer POST /api/back-in-stock (rate-limited 15/10m per IP).'
+    },
+    {
+      title: 'Resilient customer address manager (/address & /api/addresses)',
+      detail: 'Supports up to 5 saved addresses per customer, backfills distinct addresses from past orders if empty, validates 6-digit Indian pincodes, inserts saved/edited cards optimistically into React state before follow-up fetches settle, stores sutra-selected-address-id, and promotes the newest remaining address when a default is deleted.'
+    },
+    {
+      title: 'Bag sync, coupons, checkout & Razorpay / COD',
+      detail: 'Guests shop via localStorage (sutra-cart) and sync to cart_items upon sign-in. Checkout validates coupons (/api/coupons/applicable & /validate), verifies address ownership, creates orders via create_order RPC, supports Razorpay HMAC verify + webhook capture or COD, and exposes fail/retry recovery routes.'
+    },
+    {
+      title: 'Tracking, jsPDF invoices, returns & reviews',
+      detail: 'Customers view order timelines (/track, /api/orders/track), download PDF invoices generated with jsPDF (/api/orders/invoice), request cancellations (/api/orders/cancel) or returns (/api/orders/return), and submit verified purchase reviews (/api/reviews).'
+    },
+    {
+      title: 'Admin console, merchandising & recommender telemetry (/admin)',
+      detail: 'Protected desktop workspace for managing products, variants, categories, coupons, customers, and fulfillment—extended with /api/admin/pairings (audited via recordAdminAuditLog), /api/admin/recommender funnel analytics, /api/admin/audit-logs, and optional Twilio order-status SMS.'
+    }
   ],
 
   architecture: {
     summary:
-      'Three layers: a browser client, a Next.js 15 App Router application on Vercel, and managed Supabase services plus a payment gateway and two external APIs. The application layer is stateless; everything durable lives in Supabase or with the gateway.',
+      'Four primary layers inside a Next.js 15 App Router deployment: Presentation (Stitch-derived storefront, DiscoverySwipe, PrivacyConsentModal, Admin UI), Application/API (Route Handlers for commerce, payments, recommendations, telemetry, and admin), Data/Access (isolated customer/admin Supabase clients, service role, RLS & RPCs), and External Integrations (Razorpay, optional Twilio & GA)—backed by local catalog and localStorage fallbacks.',
     layers: [
-      { title: 'Client layer', node: 'Browser',
-        detail: 'Mobile web and desktop browser running React 19 and Tailwind CSS. Holds the storefront, the mini bag drawer, the wishlist, the Leaflet map picker, the customer portal (profile, order history, return tracking) and the admin console shell.' },
-      { title: 'Application layer', node: 'Next.js 15 on Vercel',
-        detail: 'Server Components render the SEO-optimised catalog and the admin shell; Client Components own the cart drawer and the checkout steps. Route Handlers under /api/* serve auth, orders, payments, catalog and admin operations. Server-side auth parsers read the sb-*-auth-token cookies before any privileged work.' },
-      { title: 'Data layer', node: 'Supabase Cloud',
-        detail: 'PostgreSQL 15 holds the commerce tables, Supabase Auth issues and validates identities, Supabase Storage hosts product images and banners, and PostgREST exposes transactional RPCs such as create_order.' },
-      { title: 'Payment layer', node: 'Razorpay',
-        detail: 'Server SDK creates the order, the client completes checkout, and the server verifies the HMAC SHA-256 signature before any database commit. A separate webhook endpoint handles asynchronous payment.captured and payment.failed events.' },
-      { title: 'Third-party APIs', node: 'India Post · OSM · Twilio',
-        detail: 'India Post PIN code lookup is proxied server-side through /api/pincode/[pin] to avoid browser CORS and is cached in memory. OpenStreetMap tiles back the Leaflet map picker. Twilio is an optional messaging service configured through environment variables.' },
-      { title: 'Resilience layer', node: 'Fallbacks',
-        detail: 'src/lib/products.ts provides a curated embedded catalog when the Supabase connection fails, so browsing degrades instead of breaking. The admin console uses a dual-layer credential fallback (service-role first, authenticated session second) with try/catch prefetching so a backend hiccup does not crash the page with a 500.' }
+      {
+        title: '1. Presentation layer',
+        node: 'src/app · src/components',
+        detail: 'Dynamic App Router pages in src/app, storefront modules (modern-home.tsx, storefront.tsx, category-page.tsx, store-page.tsx), DiscoverySwipe, PrivacyConsentModal, and admin-dashboard.tsx / admin-workspace.tsx styled via globals.css and src/lib/theme.ts.'
+      },
+      {
+        title: '2. Application & API layer',
+        node: 'src/app/api/*',
+        detail: 'Stateless Route Handlers serving auth, addresses, cart, wishlist, coupons, recommendations, swipes, events, consent, back-in-stock waitlists, Razorpay order/verify/webhook, invoices, and admin CRUD.'
+      },
+      {
+        title: '3. Recommendation & telemetry subsystem',
+        node: '5 specialized routes + caches',
+        detail: 'Zero-external-ML recommendation layer reading Supabase catalog, order_items, return_details, product_pairings, events, and wishlist_items with 60s server / 5m client caches and local fallback enrichment (inferWeaveAndOccasion).'
+      },
+      {
+        title: '4. Data & access layer',
+        node: 'Supabase Auth · Postgres · Storage',
+        detail: 'Separate customer (sb-customer-auth-token + Bearer validation in server-auth.ts) and admin (sb-admin-auth-token + requireAdminUser) Supabase clients, plus server-only service-role execution, RLS policies, SQL triggers, and create_order RPC.'
+      },
+      {
+        title: '5. Integration & fallback layer',
+        node: 'Razorpay · Twilio · Fallback',
+        detail: 'Razorpay Node SDK handles checkout & webhook reconciliation; Twilio optionally sends SMS on admin updates; Google Analytics loads when NEXT_PUBLIC_GA_ID is set; src/lib/products.ts keeps catalog browsing alive when Supabase is unconfigured.'
+      }
+    ],
+    principles: [
+      {
+        principle: 'Session namespace separation',
+        meaning: 'Customers use sb-customer-auth-token (getCustomerUser rejects is_admin = true); admins use sb-admin-auth-token verified against profiles.is_admin on the server.'
+      },
+      {
+        principle: 'Server authority over prices & stock',
+        meaning: 'create_order locks product_variants rows with FOR UPDATE, validates address ownership and coupons, and recomputes all totals strictly from Postgres records.'
+      },
+      {
+        principle: 'Zero-infra interpretable recommendations',
+        meaning: 'Rule-based baselines, weighted attribute scoring, order co-occurrence, and return-rate penalties deliver high-relevance recommendations on existing Postgres + Next.js caches.'
+      },
+      {
+        principle: 'Consent-first behavioral tracking',
+        meaning: 'PrivacyConsentModal gates anonymous events (/api/events), swipes (/api/swipes), and personalized affinities—degrading cleanly to trending mode when rejected.'
+      }
     ],
     notes: [
-      'Customer orders and the return lifecycle are stored and progressed independently, so historical order records stay intact while a return is in flight.',
-      'All order totals, discounts and inventory counts are authoritatively evaluated on the server; the client is never trusted for money or stock.'
+      'The order delivery address is snapshotted onto orders as immutable JSONB so later edits to saved addresses never alter historical invoices.',
+      'Local UI testing supports DEMO_CHECKOUT=true (dev only, ignored in production builds), writing SA-DEMO orders solely to browser localStorage.'
     ],
     diagram: {
       src: 'assets/diagrams/sutra-atelier-system-design.svg',
-      alt: 'Sūtra Atelier system design: client layer, Next.js application layer on Vercel, Supabase, Razorpay and third-party APIs'
+      alt: 'Sūtra Atelier System Architecture: Presentation, Recommendation & Discovery APIs, Customer & Payment APIs, Admin APIs, Identity Isolation, Supabase, Razorpay, and Core Flows',
+      caption: 'Sūtra Atelier end-to-end architecture — storefront, isolated sessions, transactional checkout, and consent-gated recommendation engine.'
     }
   },
 
   workflows: {
     auth: {
-      title: 'Authentication workflow',
+      title: 'Identity, Session & Authorization Workflow',
       subtitle:
-        'Two independent session namespaces: customers authenticate through Supabase Auth, administrators through a separate cookie and an is_admin check.',
+        'Strict separation between sb-customer-auth-token (with Bearer token support) and sb-admin-auth-token + server-side requireAdminUser.',
       steps: [
-        { title: 'Registration', detail: 'POST /api/auth/register accepts email, password, full_name and phone. It creates the Supabase Auth user and auto-provisions the matching profiles row in the same flow.' },
-        { title: 'Identifier resolution', detail: 'POST /api/auth/resolve-identifier accepts either an email or a 10-digit Indian phone number and resolves a phone number to the primary auth email, so a customer can sign in with the identifier they remember.' },
-        { title: 'Sign in', detail: 'Supabase Auth validates the credential and returns a session. With @supabase/ssr the tokens are written into sb-*-auth-token cookies, which is what makes server-side rendering aware of the signed-in customer.' },
-        { title: 'Phone OTP', detail: 'Phone OTP login is part of the auth surface and is handled by the Supabase Auth provider. It requires messaging credentials to be configured in the deployment environment, so it is implemented-but-configuration-dependent rather than verified live.' },
-        { title: 'Server-side session read', detail: 'Server Components and Route Handlers read the cookie through the server Supabase client. From there auth.uid() is populated and the Row Level Security policies on profiles, addresses, orders and wishlist_items apply automatically.' },
-        { title: 'Customer profile', detail: 'The profiles table is the customer record: email, phone, full_name, is_admin, plus the refund payout fields that are only readable during an active refund.' },
-        { title: 'Admin session', detail: 'Admin authentication uses its own cookie namespace (sb-admin-auth-token) and its own browser and server clients, so a customer session can never be mistaken for an admin session. Admin handlers then check is_admin = true on the profile.' },
-        { title: 'Admin resilience', detail: 'The admin console tries the service-role client first and falls back to the authenticated session client inside try/catch, so a partial backend outage degrades the dashboard instead of returning a 500.' }
+        { title: 'Registration & identifier resolution', detail: 'POST /api/auth/register creates the Supabase Auth user and profiles row; /api/auth/resolve-identifier and /api/auth/resolve-phone resolve login identifiers.' },
+        { title: 'Phone OTP & email sign-in', detail: 'POST /api/auth/otp handles phone OTP verification (accepting E.164 numbers backed by Twilio/MSG91 in Supabase Auth) alongside email/password login.' },
+        { title: 'Customer session & Bearer support', detail: 'Customer browser client stores sessions under sb-customer-auth-token. API handlers accept Bearer tokens validated via Supabase Admin (server-auth.ts) with cookie fallback, and getCustomerUser() rejects any profile with is_admin = true.' },
+        { title: 'Admin isolation', detail: 'Admin clients use a separate sb-admin-auth-token key; /admin and protected handlers enforce both a valid session and profiles.is_admin = true via requireAdminUser.' },
+        { title: 'RLS & privileged operations', detail: 'Supabase RLS restricts customers to owned rows across profiles, addresses, cart_items, wishlist_items, orders, and events, reserving the service-role client strictly for trusted server modules.' }
       ]
     },
 
-    'cart-checkout': {
-      title: 'Cart and checkout workflow',
+    recommendations: {
+      title: 'Product Recommendation & Discovery Workflow',
       subtitle:
-        'From a guest bag in the browser to an atomic, server-verified order.',
+        'End-to-end personalization, interactive swiping, attribute similarity, co-purchase bundling, and privacy gating without external ML infrastructure.',
+      groups: [
+        { label: 'Telemetry, consent & Discovery Deck', from: 0, to: 1 },
+        { label: 'PDP & cart merchandising APIs', from: 2, to: 4 },
+        { label: 'Personalized ranking & admin loop', from: 5, to: 6 }
+      ],
       steps: [
-        { title: 'Guest bag', detail: 'An anonymous visitor adds pieces to the bag. The bag lives in the browser, so browsing works before any account exists.' },
-        { title: 'Sign in and sync', detail: 'On sign-in the browser bag is synchronised into cart_items, linked to specific product_variants rows rather than to the product, so size and colour are part of the line item.' },
-        { title: 'Address selection', detail: 'The customer picks a saved address or creates one. POST /api/addresses validates a 6-digit Indian pincode and enforces a maximum of five addresses per customer; PATCH and DELETE maintain them, and a trigger promotes the newest remaining address to default when the default is removed.' },
-        { title: 'Coupon validation', detail: 'POST /api/coupons/validate checks the coupon expiry, its minimum order value and its active flag, and returns the discount or a reason for rejection.' },
-        { title: 'Price calculation', detail: 'The server recomputes the subtotal from the database price of each variant, applies the discount and shipping fee, and derives the total. Client-side totals are a display convenience only.' },
-        { title: 'Stock validation and order creation', detail: 'POST /api/payments/create-order calls the create_order RPC, which runs as one database transaction: validate the profile, SELECT ... FOR UPDATE the product_variants rows to lock them, verify stock, recompute the subtotal from database prices, deduct stock, then insert the order, all order_items and the first order_status_history row.' },
-        { title: 'Payment branch', detail: 'For Razorpay the RPC result is followed by a gateway order; for Cash on Delivery the order is created with payment_method cod and payment_status pending.' },
-        { title: 'Order confirmation', detail: 'The customer receives the generated order_number and the order appears in the portal with its status history.' },
-        { title: 'Cancellation', detail: 'POST /api/orders/cancel cancels a placed or packed order with a reason and restores the reserved stock back into product_variants.' }
+        {
+          title: 'Consent gating (PrivacyConsentModal & /api/privacy/consent)',
+          detail: 'Stores accepted/rejected on profiles.privacy_consent and auth user_metadata (pre-cutoff historical profiles default accepted). Declining suppresses /api/events, /api/swipes, and user-level affinity personalization.'
+        },
+        {
+          title: 'Discovery Swipe Deck (/swipe, /discover & /)',
+          detail: 'DiscoverySwipe records swipe_right/swipe_left via POST /api/swipes, persists optimistically to localStorage (sutra-wishlist / sutra-swipes), syncs authenticated right-swipes to wishlist_items, and refreshes recommendations in the background.'
+        },
+        {
+          title: 'Similar Pieces (/api/products/[slug]/similar)',
+          detail: 'Enriches metadata via inferWeaveAndOccasion() and ranks candidates by attribute overlap (category +3.0, fabric +3.5 or yarn +2.5, weave +2.0, occasion +1.5, price within INR 1,000 +1.0), normalized to 0.65–0.98 with match_reason labels.'
+        },
+        {
+          title: 'Complete the Look (/api/pairings/[slug])',
+          detail: 'Resolves outfit pairings in 3 tiers: admin-curated rows in public.product_pairings (/api/admin/pairings), built-in DEFAULT_CURATED_PAIRS, and algorithmic complementary-category weaves.'
+        },
+        {
+          title: 'Frequently Bought Together (/api/recommendations/frequently-bought-together)',
+          detail: 'Scans multi-item baskets in order_items for co-occurring companion products (with same-category companion fallback) and computes a 10% bundle discount preview.'
+        },
+        {
+          title: 'Personalized & baseline feed (/api/recommendations)',
+          detail: 'Supports Phase 1 baselines (strategy=new_arrivals, popular_in_category) and personalized scoring: past orders (+3.0), wishlist & liked swipes (+2.5 cat, +2.0 fabric), festive boosts, capped return-rate penalty (-min(3.0, returnCount * 0.50)), guest per-device hashing (hashScore * 3.5), and category diversity capping (max 2 per category).'
+        },
+        {
+          title: 'Waitlist & admin merchandising telemetry',
+          detail: 'Rate-limited /api/back-in-stock (15/10m per IP) stores restock requests in back_in_stock_subscriptions with notification hooks (src/lib/notifications.ts), while /api/admin/pairings (audit logged) and /api/admin/recommender surface funnel KPIs in /admin.'
+        }
       ],
       note:
-        'The guest demo checkout on the public site is a local UI-testing flow. It exercises the interface without creating a real payment transaction, a database-backed order or a real stock reservation.'
+        'Catalog reads use a 60s server in-memory TTL (server-catalog-cache.ts) and a 5m client sessionStorage index (client-catalog-cache.ts) to keep recommendation endpoints fast.'
+    },
+
+    'cart-checkout': {
+      title: 'Cart, Address & Transactional Checkout Workflow',
+      subtitle:
+        'From browser sutra-cart and optimistic /address selection to atomic variant stock locking inside create_order.',
+      steps: [
+        { title: 'Guest bag & DB synchronization', detail: 'Anonymous visitors add variants into localStorage (sutra-cart); authenticated shoppers sync items into cart_items via /api/cart.' },
+        { title: 'Address collection (/address & /api/addresses)', detail: 'Lists saved addresses ordered by default & newest (or backfills distinct addresses from past orders). Validates 6-digit pincode, enforces max 5 addresses, inserts POST/PATCH updates optimistically into React state, stores sutra-selected-address-id, and promotes newest remaining default on DELETE.' },
+        { title: 'Coupon discovery & validation', detail: 'POST /api/coupons/applicable surfaces eligible offers for the active bag; POST /api/coupons/validate verifies code expiry, limits, and active flags.' },
+        { title: 'Order creation (create_order RPC)', detail: 'POST /api/payments/create-order verifies customer ownership of the selected address and runs create_order RPC to lock product_variants rows FOR UPDATE, check stock, recompute subtotals/discounts from DB truth, decrement inventory, and insert order, order_items, and initial order_status_history (with a direct-table fallback guarded for future tightening).' },
+        { title: 'Payment, confirmation & post-order lifecycle', detail: 'Routes either to Razorpay checkout or COD order confirmation, followed by tracking (/track), jsPDF GST invoices (/api/orders/invoice), cancellations (/api/orders/cancel), returns (/api/orders/return), and delivered product reviews (/api/reviews).' }
+      ],
+      note:
+        'When started locally with DEMO_CHECKOUT=true (ignored in production builds), demo checkout creates COD-only SA-DEMO confirmations in browser localStorage without DB writes or stock reservations.'
     },
 
     payments: {
-      title: 'Payment integration',
+      title: 'Razorpay Verification, Webhooks & Recovery Workflow',
       subtitle:
-        'Razorpay order creation, server-side signature verification and asynchronous webhook handling.',
+        'Dual-path settlement combining browser checkout signature verification with asynchronous server-to-server webhook reconciliation.',
       steps: [
-        { title: 'Order creation', detail: 'The server SDK calls razorpay.orders.create with the server-computed amount in INR. The returned razorpay_order_id is stored on the order row alongside the internal order id.' },
-        { title: 'Client checkout', detail: 'The browser opens Razorpay checkout and, on completion, receives razorpay_payment_id, razorpay_order_id and razorpay_signature.' },
-        { title: 'Server-side verification', detail: 'POST /api/payments/verify recomputes the HMAC SHA-256 signature using RAZORPAY_KEY_SECRET and compares it before trusting anything. On success the order transitions to placed and the payment status to paid, and the response returns the order number.' },
-        { title: 'Webhook processing', detail: 'POST /api/payments/webhook is a separate, secret-authenticated endpoint for asynchronous events, primarily payment.captured and payment.failed. This is what keeps order state correct when the browser never returns to the site.' },
-        { title: 'Cash on Delivery', detail: 'COD orders skip the gateway entirely and start with payment_status pending, so the order flow and the payment flow stay decoupled.' },
-        { title: 'Refunds', detail: 'Refunds are not part of the order lifecycle. They run through the separate six-stage return workflow (requested, acknowledged, pickup scheduled, pickup done, refund initiated, refund completed), with payout details captured only when a return begins.' }
+        { title: 'Gateway order initialization', detail: 'Server Razorpay SDK generates the INR order linked to the newly created internal order record.' },
+        { title: 'Browser verification (/api/payments/verify)', detail: 'After checkout completes in the browser, /api/payments/verify validates the Razorpay HMAC signature using RAZORPAY_KEY_SECRET before marking payment_status as paid.' },
+        { title: 'Async webhook reconciliation (/api/payments/webhook)', detail: 'Validates RAZORPAY_WEBHOOK_SECRET signatures on incoming payment.captured events so orders settle server-to-server even if the customer closes the browser.' },
+        { title: 'Failure & retry handling', detail: 'POST /api/payments/fail records dismissed or failed attempts; POST /api/payments/retry prepares pending orders for renewed checkout alongside Cash on Delivery and return workflows.' }
       ],
       note:
-        'Live payment capture depends on Razorpay keys and the webhook secret being present in the production environment. Treat the gateway path as implemented and configuration-dependent rather than verified in the public deployment.'
+        'Live payment processing requires configured RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, and RAZORPAY_WEBHOOK_SECRET in Vercel environment variables.'
     }
   },
 
   database: {
     summary:
-      'Supabase PostgreSQL 15 with nine commerce tables, transactional RPCs and SQL triggers. Customer identity comes from auth.users; everything commercial hangs off the profiles row.',
+      'Eighteen documented Supabase PostgreSQL tables spanning identity, catalog, commerce, operations, recommendations, behavioural telemetry, privacy consent, and back-in-stock waitlists—enforced by foreign keys, check/unique constraints, triggers, RLS, and create_order RPC.',
     relationships: [
-      'auth.users 1:1 profiles — identity and the public customer record.',
-      'profiles 1:N addresses, cart_items, wishlist_items, orders — all customer-owned data.',
-      'products N:1 categories — catalog taxonomy.',
-      'products 1:N product_variants — per size and colour rows that own the stock count.',
-      'orders 1:N order_items and 1:N order_status_history — line items and the audit timeline.',
-      'order_items N:1 product_variants — which exact variant was purchased.'
+      'auth.users 1:1 profiles — identity record with is_admin, privacy_consent, and privacy_consent_at.',
+      'profiles 1:N addresses, cart_items, wishlist_items, orders, events, back_in_stock_subscriptions.',
+      'categories 1:N products and products 1:N product_variants — sellable size/color/SKU units with optional variant price overrides.',
+      'orders 1:N order_items, order_status_history, and return_details (*..1 coupons); orders snapshot shipping address as immutable JSONB.'
     ],
     tables: [
-      { name: 'profiles', key: 'auth.users(id)', fields: ['id uuid PK -> auth.users', 'email, phone, full_name', 'is_admin boolean', 'refund_upi_id, refund_bank_acc, refund_ifsc, refund_holder', 'created_at, updated_at'], note: 'Refund payout fields are scoped: readable only by admins during an active refund state.' },
-      { name: 'addresses', key: 'profiles(id)', fields: ['recipient_name, phone', 'street_address, landmark', 'city, state', 'postal_code varchar(6) CHECK ^[1-9][0-9]{5}$', 'latitude, longitude numeric(10,7)', 'is_default'], note: 'Maximum five per customer. Pincode format is enforced by a CHECK constraint, not only in the UI.' },
-      { name: 'categories', key: '—', fields: ['id uuid PK', 'name, slug'], note: 'Taxonomy for storefront navigation.' },
-      { name: 'products', key: 'categories(id)', fields: ['name, slug (unique), description', 'fabric, care', 'price numeric(10,2) CHECK >= 0', 'compare_at_price CHECK >= price', 'image_urls text[]', 'status: active | draft | archived', 'is_featured, is_sale'], note: 'Price truth for the order pipeline.' },
-      { name: 'product_variants', key: 'products(id)', fields: ['size varchar(10)', 'color, color_hex', 'sku (unique)', 'stock integer CHECK >= 0'], note: 'The row that create_order locks with SELECT ... FOR UPDATE.' },
-      { name: 'orders', key: 'profiles(id)', fields: ['order_number (unique)', 'status: payment_pending | placed | packed | shipped | out_for_delivery | delivered | cancelled', 'payment_method: razorpay | cod', 'payment_status: pending | paid | failed | refunded', 'subtotal, discount, shipping_fee, total', 'address jsonb (immutable snapshot)', 'razorpay_order_id, razorpay_payment_id', 'tracking_number, courier_name', 'return_status, return_reason, return_pickup_date, return_refund_details jsonb', 'delivered_at'], note: 'The address is an immutable JSONB snapshot, so editing a saved address never rewrites order history.' },
-      { name: 'order_items', key: 'orders(id)', fields: ['product_id, variant_id', 'name, size, color', 'price, quantity CHECK > 0', 'image_url'], note: 'Snapshots the display fields so an invoice stays readable even if the product is later renamed.' },
-      { name: 'order_status_history', key: 'orders(id)', fields: ['status', 'note', 'created_at'], note: 'Append-only timeline shown to the customer as order tracking.' },
-      { name: 'wishlist_items', key: 'profiles(id)', fields: ['product_id', 'created_at'], note: 'Saved pieces per customer.' },
-      { name: 'cart_items', key: 'profiles(id)', fields: ['variant_id -> product_variants', 'quantity'], note: 'The signed-in, server-persisted bag.' },
-      { name: 'behaviour_events', key: 'profiles(id) nullable', fields: ['id uuid PK', 'anonymous_id text', 'user_id uuid -> profiles', 'event_type: view | click | impression | bag_add | wishlist_add | purchase', 'product_id uuid -> products', 'metadata jsonb', 'created_at'], note: 'Behaviour event log for real-time recommendation candidate generation and ranking.' }
+      { name: 'profiles', key: 'auth.users(id)', fields: ['id uuid PK', 'phone, email, full_name', 'is_admin boolean', 'privacy_consent (accepted|rejected)', 'privacy_consent_at, timestamps'], note: 'Application identity record; pre-cutoff historical profiles default consent to accepted.' },
+      { name: 'addresses', key: 'profiles(id)', fields: ['recipient, phone, street lines', 'city, state, postal_code, country', 'label, is_default, created_at'], note: 'Capped at 5 per profile by /api/addresses with automatic default promotion on delete.' },
+      { name: 'categories & products', key: 'categories(id)', fields: ['slug, name, description', 'fabric, price, compare_at_price CHECK >= 0', 'image_urls[], status, featured/sale'], note: 'Enriched by inferWeaveAndOccasion() when weave/occasion attributes are absent.' },
+      { name: 'product_variants', key: 'products(id)', fields: ['size, color, sku (unique)', 'variant price override', 'stock CHECK >= 0'], note: 'Locked with SELECT ... FOR UPDATE inside create_order RPC.' },
+      { name: 'orders, order_items & history', key: 'profiles(id)', fields: ['order_number, status (placed..cancelled)', 'payment_method (razorpay|cod), payment_status', 'address jsonb snapshot, coupon ref, razorpay IDs', 'order_items snapshot, order_status_history'], note: 'Address and item display attributes are snapshotted at checkout for invoice immutability.' },
+      { name: 'cart_items, wishlist_items, coupons & reviews', key: 'unique keys', fields: ['unique(user_id, variant_id)', 'unique(user_id, product_id)', 'coupon code/limits/window', 'unique customer/product/order review'], note: 'Public reads permitted on approved reviews; owner-scoped writes enforced by RLS.' },
+      { name: 'events & product_pairings', key: 'telemetry & curation', fields: ['events(user_id, session_id, anonymous_id, event_type, product_id, properties/metadata jsonb)', 'product_pairings(product_id, paired_product_id, created_by)'], note: 'RLS-protected behavioural telemetry and admin-curated Complete the Look pairs.' },
+      { name: 'back_in_stock_subscriptions & return_details', key: 'waitlist & ranking', fields: ['back_in_stock_subscriptions(product_id, slug, name, size, email, phone, user_id, status)', 'return_details (queried for return-rate penalty)'], note: 'Waitlist alerts via /api/back-in-stock; return frequency down-ranks high-return items in /api/recommendations.' },
+      { name: 'store_settings & newsletter_subscribers', key: 'operations', fields: ['store_settings (JSON by name)', 'newsletter_subscribers (unique email)'], note: 'Supports store configuration and newsletter sign-ups.' }
     ],
     rpc: {
       name: 'create_order',
-      note: 'Runs entirely inside one database transaction, which is what makes stock locking and order creation atomic.',
+      note: 'Transactional Postgres RPC invoked by /api/payments/create-order (with a guarded direct-table fallback if unavailable).',
       steps: [
-        'Validate the user profile.',
-        'Query product_variants with SELECT ... FOR UPDATE to take a pessimistic lock and verify availability.',
-        'Recompute the order subtotal from database prices, so a tampered client payload cannot change the amount.',
-        'Deduct stock from product_variants.',
-        'Insert the orders row, bulk insert order_items, and record the initial order_status_history entry.'
+        'Validate that the selected delivery address belongs to the authenticated customer.',
+        'Lock target product_variants rows with SELECT ... FOR UPDATE to prevent race conditions.',
+        'Recompute item pricing, discounts/coupons, and totals authoritatively from database values.',
+        'Verify & decrement variant stock, then insert order, order_items, and initial order_status_history atomically.'
       ]
     },
     triggers: [
-      { name: 'update_default_address', detail: 'Flips the previous default address to false when a new default is designated, so exactly one default always exists.' },
-      { name: 'enforce_order_state_transition', detail: 'Rejects invalid jumps in the order lifecycle, for example from delivered back to packed.' }
+      { name: 'Profile auto-provisioning trigger', detail: 'Initial schema migration creates the public.profiles row automatically upon Supabase Auth user sign-up.' },
+      { name: 'Status-transition trigger', detail: 'Validates allowed operational delivery status progressions (placed -> packed -> shipped -> out_for_delivery -> delivered / cancelled).' }
     ]
   },
 
   security: {
     summary:
-      'A zero-trust server architecture: Row Level Security decides what a customer token can reach, the server recomputes anything involving money or stock, and every secret stays out of the browser.',
+      'Built on owner-scoped Postgres RLS, isolated customer/admin cookies, server-computed totals, Razorpay HMAC verification, and explicit consent gating—paired transparently with the Section 15 security hardening priorities before high-volume live launch.',
     implemented: [
-      { title: 'Row Level Security policies', detail: 'profiles: SELECT and UPDATE allowed when auth.uid() = id, or for an admin. addresses: all operations scoped to auth.uid() = user_id. orders and order_items: SELECT for the owner or an admin, INSERT through the server service role or the create_order RPC, UPDATE for admins or for an owner cancelling a still-placed order. products and categories: public SELECT for the active catalog, all operations for admins.' },
-      { title: 'Server-side price authority', detail: 'Order subtotals, discounts and totals are recomputed from database prices inside the create_order RPC. A modified client payload cannot change the amount charged.' },
-      { title: 'Pessimistic stock locking', detail: 'Variant rows are locked with SELECT ... FOR UPDATE before stock is verified and deducted, which prevents two concurrent checkouts from selling the same last piece.' },
-      { title: 'State-transition enforcement', detail: 'A trigger blocks invalid order status jumps, so a stale admin action cannot move a delivered order back to packed.' },
-      { title: 'Separate admin session namespace', detail: 'Administrators use isolated sb-admin-auth-token cookies and separate browser and server clients, so customer and admin authority never share a session.' },
-      { title: 'Payment signature verification', detail: 'Razorpay signatures are recomputed with HMAC SHA-256 on the server and compared before the order is marked paid. Webhooks are authenticated with a dedicated webhook secret.' },
-      { title: 'Secret hygiene', detail: 'SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET exist only in Vercel encrypted environment variables and are never bundled into client-side JavaScript as NEXT_PUBLIC_* values.' },
-      { title: 'Cookie policy', detail: 'Customer and admin sessions use SameSite=Lax with Secure in production.' },
-      { title: 'PII scoping', detail: 'Refund bank and UPI details are captured only during a return and are queryable only by administrators while the return is in an active refund state.' },
-      { title: 'Storage access control', detail: 'product-images (5 MB, jpeg/png/webp/avif) and banners (10 MB) are public-read for delivery but restricted to administrators for write, update and delete.' }
+      { title: 'Separated session namespaces', detail: 'Customers use sb-customer-auth-token (with Bearer token validation in server-auth.ts, rejecting is_admin = true); admins use sb-admin-auth-token checked against profiles.is_admin via requireAdminUser.' },
+      { title: 'Row Level Security across business tables', detail: 'Customers can access only their own profile, addresses, orders, cart_items, wishlist_items, and events; public reads cover active catalog and approved reviews.' },
+      { title: 'Transactional stock & price authority', detail: 'create_order RPC locks product_variants FOR UPDATE and recalculates item totals and coupons strictly on the server.' },
+      { title: 'Razorpay checkout & webhook verification', detail: 'Checkout signatures verify HMAC against RAZORPAY_KEY_SECRET in /api/payments/verify; webhooks validate RAZORPAY_WEBHOOK_SECRET on payment.captured.' },
+      { title: 'Consent-gated tracking & API rate limits', detail: 'PrivacyConsentModal disables tracking & personal affinities when rejected; /api/back-in-stock enforces 15/10m per-IP rate limiting; /api/admin/pairings writes to /api/admin/audit-logs via recordAdminAuditLog.' },
+      { title: 'Storage bucket restrictions', detail: 'product-images (5 MB limit) and banners (10 MB limit) allow public CDN reads with image MIME-only, admin-only uploads.' }
     ],
     hardening: [
-      'Server-validated authorization on every administrative handler should be audited end to end, not only at the session layer.',
-      'Audit logging of administrative actions is pending.',
-      'Transactional email and SMS order notifications are pending (Twilio is optional and configuration-dependent).',
-      'Stock restoration and refund payouts should be wrapped in fully transactional workflows with idempotency keys.',
-      'A customer address and order privacy review is pending, including retention and data-minimisation rules.'
+      'Rotate any credentials previously exposed in example files and remove any fallback so Supabase service-role initialization fails fast if SUPABASE_SERVICE_ROLE_KEY is missing.',
+      'Audit every admin API route end to end (including legacy /api/admin/[resource]) to enforce server-side requireAdminUser consistently.',
+      'Remove or tightly restrict the direct-table order creation fallback so create_order RPC remains the sole stock/price authority.',
+      'Enforce idempotency checks across payment create/verify/webhook routes and extend rate limiting to auth, OTP, register, coupon validation, newsletter, and checkout endpoints.',
+      'Adopt a shared input-validation schema package across client and routes, complete email/SMS notification delivery, and formalize PII retention/deletion rules.'
     ]
   },
 
   deployment: {
     summary:
-      'Deployed on Vercel serverless infrastructure with an India-optimised region, fronted by Supabase-managed Postgres, Auth and Storage. No server is provisioned or maintained by hand.',
+      'Hosted on Vercel connected to ApurvRj/sutra-atelier with automatic production deployments from main, preview deployments on pull requests, GitHub Actions CI, and Supabase CLI schema migrations.',
     items: [
-      { title: 'Hosting', detail: 'Frontend and API run on Vercel serverless (Node.js 20.x runtime). Static assets are served from the Vercel edge network, and the deployment region is chosen for Indian traffic latency.' },
-      { title: 'TLS', detail: 'Custom domains receive automatic TLS certificates through Vercel DNS.' },
-      { title: 'Database and auth', detail: 'Supabase Cloud provides managed PostgreSQL 15, Supabase Auth and object storage, reached with @supabase/supabase-js and @supabase/ssr.' },
-      { title: 'Media delivery', detail: 'Product images and banners are served from Supabase Storage through its Cloudflare CDN cache layer, which keeps origin egress low.' },
-      { title: 'Pipelines', detail: 'Pull requests produce Vercel preview deployments; commits merged to main produce production deployments. Pre-flight verification runs npm run typecheck, npm run lint and npm run build.' },
-      { title: 'Operational note', detail: 'On the Vercel Hobby plan a private repository rejects automatic deployments when the commit author does not own the Vercel account, so collaborator work is merged under the owner Git credentials or deployed through GitHub Actions with a personal token.' }
+      { title: 'GitHub Actions & Vercel CI/CD', detail: '.github/workflows/ci.yml runs lint, npm run typecheck, and npm run build on PRs and pushes to main; Vercel deploys automatically via repository integration using vercel.json (npm ci + npm run build).' },
+      { title: 'Environment configuration', detail: 'Public config: NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (plus optional NEXT_PUBLIC_GA_ID). Server-only secrets: SUPABASE_SERVICE_ROLE_KEY, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET, optional Twilio credentials.' },
+      { title: 'Database migrations & seeding', detail: 'Apply supabase/migrations/202609260001_initial_schema.sql (and follow-up SQL scripts) via supabase db push, configure phone OTP provider (Twilio/MSG91), promote initial admin via SQL, and run npm run seed.' },
+      { title: 'Recommended observability', detail: 'System Design Section 14 specifies structured error tracking, payment create/verify/webhook correlation by order number & provider ID, webhook-failure alerts, and request correlation IDs.' }
     ]
   },
 
   challenges: [
-    { issue: 'Selling the same last piece twice.', area: 'Inventory integrity',
-      challenge: 'Two shoppers can add the final piece of a size to their bags at the same time. Checking stock at read time and deducting it at write time leaves a window where both orders succeed.',
-      solution: 'Stock is only ever committed inside the create_order database transaction, which locks the relevant product_variants rows with SELECT ... FOR UPDATE, verifies availability and deducts in the same transaction. A failing condition rolls the whole order back rather than creating a half-formed record.' },
-    { issue: 'Never trusting the client with money.', area: 'Order integrity',
-      challenge: 'Cart totals travel through the browser, so any price, discount or shipping figure can be edited before the order request is sent.',
-      solution: 'The RPC recomputes the subtotal from the database price of each variant and re-derives the discount and total on the server. The client-side total exists only to render the checkout summary.' },
-    { issue: 'Returns that corrupt order history.', area: 'Domain modelling',
-      challenge: 'Folding refunds into the order status column would overwrite the fulfilment story. A delivered order that is later returned would lose the fact that it was delivered.',
-      solution: 'The return lifecycle is modelled as its own set of fields on the order (return_status, return_reason, return_pickup_date, return_refund_details) with six explicit stages kept separate from the seven order statuses. Order history stays intact while a return progresses independently.' },
-    { issue: 'Saved addresses rewriting the past.', area: 'Data immutability',
-      challenge: 'A customer editing a saved address would, with a foreign-key read, change what an old invoice appears to say.',
-      solution: 'The order stores an immutable JSONB snapshot of the address at purchase time, along with snapshotted name, size, colour, price and image on each order_item. Later catalog or address edits cannot rewrite history.' },
-    { issue: 'Invalid lifecycle jumps.', area: 'State machine',
-      challenge: 'Order status spans support actions, courier updates and cancellation. Without a guard, a stale admin action or a retried request can move an order backwards.',
-      solution: 'The enforce_order_state_transition trigger rejects invalid transitions in the database itself, so protection does not depend on every handler remembering the rule.' },
-    { issue: 'A backend outage breaking the storefront.', area: 'Resilience',
-      challenge: 'An unavailable database endpoint would otherwise take down catalog browsing and the admin dashboard at the same time.',
-      solution: 'Two fallbacks: src/lib/products.ts serves a curated embedded catalog when Supabase is unreachable, and the admin console uses a dual-layer credential fallback with try/catch prefetching so a failure degrades the dashboard instead of throwing a rendering error.' },
-    { issue: 'Two kinds of session in one application.', area: 'Authorization',
-      challenge: 'The storefront and the admin console share a deployment. If a customer token could ever satisfy an admin check, the separation would exist only in the UI.',
-      solution: 'Sessions are separated at the cookie level (sb-*-auth-token for customers, sb-admin-auth-token for admins) with separate browser and server client factories, and handlers authorise against is_admin on the profile rather than against anything the client claims.' },
-    { issue: 'Serverless constraints on real integrations.', area: 'Infrastructure',
-      challenge: 'Postal-code lookups and map geocoding are third-party calls that a browser cannot make directly without CORS problems and inconsistent latency.',
-      solution: 'The India Post PIN endpoint is proxied through /api/pincode/[pin] with in-memory caching, and map tiles are lazy-loaded client-side, so no third-party endpoint is called from the page itself.' }
+    {
+      issue: 'Concurrent checkout stock contention & tampered totals.',
+      area: 'Order & Inventory Integrity',
+      challenge: 'Non-atomic stock checks risk overselling the final handloom piece, while browser checkout payloads could be altered.',
+      solution: 'create_order RPC acquires FOR UPDATE row locks on product_variants, validates address ownership and coupons, recomputes totals from Postgres prices, deducts inventory, and inserts order records atomically.'
+    },
+    {
+      issue: 'Cold-start discovery & merchandising without external ML servers.',
+      area: 'Recommendation Architecture',
+      challenge: 'Running separate Python/vector ML services adds cost and latency before purchase history reaches massive scale.',
+      solution: 'Engineered 5 lightweight TypeScript API routes on existing Supabase tables—blending rule-based baselines, curated product_pairings, weighted attribute overlap (inferWeaveAndOccasion), order co-occurrence (10% off FBT), and return-rate penalties behind 60s/5m caches.'
+    },
+    {
+      issue: 'Personalization vs user privacy consent.',
+      area: 'Privacy & Governance',
+      challenge: 'Behavioral event logging and swipe/wishlist affinities require explicit user agency rather than unconditional tracking.',
+      solution: 'PrivacyConsentModal + /api/privacy/consent persist accepted/rejected choices on profiles and user_metadata; declining cleanly suppresses /api/events, /api/swipes tracking, and profile personalization.'
+    },
+    {
+      issue: 'Fast browser address UX vs authoritative Postgres persistence.',
+      area: 'Checkout UX & Resilience',
+      challenge: 'Waiting on round-trip list re-fetches after adding or editing an address can make checkout feel sluggish or hide newly saved cards.',
+      solution: 'AddressPage validates fields locally, inserts successful POST/PATCH responses immediately into React state and localStorage (sutra-selected-address-id), while /api/addresses enforces the 5-address limit and promotes new defaults.'
+    },
+    {
+      issue: 'Strict separation of shopper and admin identities plus preview resilience.',
+      area: 'Auth & Graceful Degradation',
+      challenge: 'Sharing one deployment for storefront shoppers, admin operators, and key-free UI reviewers creates permission and availability risks.',
+      solution: 'Separated sb-customer-auth-token (rejecting is_admin = true) from sb-admin-auth-token + requireAdminUser, and provided src/lib/products.ts fallback catalog so the storefront remains browseable without Supabase keys.'
+    }
   ],
 
   future: {
     intro:
-      'The initial roadmap and bucket list for Sūtra Atelier have been completed — including the product recommendation AI engine, vector similarity search, co-purchase heuristics, and production security hardening.',
+      'The storefront, transactional checkout, and initial Product Recommendation & Discovery Engine are implemented in the repository. Remaining work below tracks Section 15 Security Hardening Priorities and Section 17 Near/Medium/Long-term Architectural Evolution directly from the System Design Specification.',
     implementedToday: [
-      'Editorial storefront with product discovery, categories and search.',
-      'Customer accounts, profiles, up to five saved addresses and map-pin selection.',
-      'Browser bag for guests, database-synced bag for signed-in customers, and wishlist.',
-      'Atomic order creation with pessimistic stock locking and server-recomputed pricing.',
-      'Razorpay order creation, HMAC signature verification and webhook handling, plus COD.',
-      'Seven-state order lifecycle with enforced transitions, and a separate six-stage return workflow.',
-      'GST invoice PDF generation, public catalog API, coupon validation and PIN code validation.',
-      'Row Level Security policies, admin-only storage writes and secret hygiene.',
-      'AI Recommendation Engine (Phase 0–4): pgvector product embeddings for "Similar Pieces", curated & co-purchase "Complete the Look" on product pages, and "Often Bought Together" in the cart drawer.',
-      'Production Hardening (Phase 5): Server-validated admin authorization, audit logging, and transactional stock restoration.'
+      'Next.js 15 App Router storefront (/ , /shop, /sale, /category/[slug], /products/[slug], /pages/[slug]) with src/lib/products.ts catalog fallback and 60s/5m layered caching.',
+      'Isolated customer (sb-customer-auth-token + Bearer fallback) and admin (sb-admin-auth-token + requireAdminUser) auth flows plus phone OTP support.',
+      'Persistent /address flow (max 5 addresses, order backfill, auto-default promotion) and create_order RPC with FOR UPDATE variant locks.',
+      'Razorpay checkout (/api/payments/create-order, /verify, /webhook, /fail, /retry), COD option, jsPDF GST invoices, order tracking, cancellations, returns, and reviews.',
+      'Product Recommendation & Discovery Engine: DiscoverySwipe (/swipe, /discover), personalized & baseline /api/recommendations (diversity cap + return penalty), Similar Pieces (attribute overlap), Complete the Look (3-tier pairings), Frequently Bought Together (10% bundle off), /api/back-in-stock waitlist, PrivacyConsentModal, and /api/admin/pairings + /recommender + /audit-logs.'
     ],
-    hardeningPending: [],
-    recommendationSystem: {
-      title: 'Product recommendation system',
-      strategy:
-        'The first release uses product data only — similar pieces and "complete the look" — so it works before there is meaningful purchase history. Personalisation comes later, only once there is enough data to justify it. Everything runs on the existing Next.js and Supabase stack, with no new servers to start.',
-      alreadyAvailable: [
-        { component: 'Product catalog', have: 'Products with images, categories, prices, fabric, weave & occasions', add: 'Structured semantic attributes populated across all pieces' },
-        { component: 'Sizes and stock', have: 'Variants with stock, locked during order creation', add: 'Filters live stock in real time to exclude sold-out sizes from recommendations' },
-        { component: 'Orders', have: 'Full order history and line-item snapshots', add: 'Co-purchase pairs calculated for "Often Bought Together"' },
-        { component: 'Returns', have: 'Six-step workflow, kept separate from orders', add: 'Return rate per product utilized as a quality & down-ranking signal' },
-        { component: 'Wishlist and bag', have: 'Guest bag in browser, synced to database upon login', add: 'Wishlist & bag additions captured as high-intent interest signals' },
-        { component: 'Behaviour events', have: 'Dedicated events table in Supabase', add: 'Logs views, clicks, impressions and anonymous-to-user ID reconciliation' },
-        { component: 'Similarity search', have: 'pgvector enabled in Supabase PostgreSQL', add: 'Cosine similarity searches over 384/1536-dim product embeddings' },
-        { component: 'Fallback', have: 'Embedded catalog collection in src/lib/products.ts', add: 'Curated fallback recommendations if recommendation API times out' }
-      ],
-      placements: [
-        { page: 'Product page', shows: 'Similar pieces', data: 'Product attributes and image embeddings', phase: 'Phase 2' },
-        { page: 'Product page', shows: 'Complete the look', data: 'Admin-curated pairings, later co-purchase data', phase: 'Phase 1, then 3' },
-        { page: 'Bag drawer', shows: 'Often bought together', data: 'Order history', phase: 'Phase 3' },
-        { page: 'Home', shows: 'New arrivals and featured pieces, later "recommended for you"', data: 'Recency and popularity first, personal history later', phase: 'Phase 1, then 4' },
-        { page: 'Category page', shows: 'Popular in this category', data: 'Views and purchases', phase: 'Phase 1' },
-        { page: 'Email or WhatsApp (if added)', shows: 'Back-in-stock and re-order nudges', data: 'Wishlist plus shopper opt-in', phase: 'Phase 4' }
-      ],
-      howItWorks: [
-        'Collect events. Log product views, wishlist adds, bag adds, purchases, and which recommendations were shown and where. Guests get an anonymous ID that is joined to their account on login.',
-        'Build candidates. Gather pieces from three sources: similar products (embedding plus attribute match), pieces bought together, and new or popular items.',
-        'Apply hard rules. Remove sold-out items and sizes, items already in the bag or already bought, and inactive products. Push down pieces with a high return rate.',
-        'Rank. Start with a weighted SQL score (similarity, popularity, recency, return rate). Add a learned ranking model only once there is enough data to train one.',
-        'Diversify and cap. Show four to eight pieces with a mix of categories and prices and no near-duplicates.',
-        'Serve safely. A read-only API route returns the list with caching. If it fails or times out, the page shows the curated fallback.',
-        'Measure. Track impressions, clicks and add-to-bag rate against a small holdout group that sees no recommendations.'
-      ],
-      constraints: [
-        'Customer and admin sessions stay unchanged.',
-        'Refund details such as UPI or bank accounts must never be used as a signal.',
-        'Hard rules must be 100% accurate: no out-of-stock, wrong-size or already-purchased items in a recommendation row.'
-      ]
-    },
-
-    proposedArchitecture: {
-      summary:
-        'The planned recommendation layer sits beside the existing commerce system without changing it. It reads the catalog, orders, returns, bag and wishlist that already exist, adds one events table and one vector index, and exposes a single read-only API route that the storefront can call or ignore.',
-      components: [
-        { n: '01', title: 'Behaviour collection', detail: 'A lightweight client tracker posts product views, clicks, wishlist adds, bag adds and purchases, plus an impression event for every recommendation shown including its source and position. Guests carry an anonymous ID that is joined to their account on login.' },
-        { n: '02', title: 'Storage', detail: 'A new behaviour events table in the existing Supabase Postgres, alongside the current product catalog, orders and returns tables. No separate data warehouse is introduced at this scale.' },
-        { n: '03', title: 'Feature preparation', detail: 'Scheduled SQL normalises events into interaction scores and product attribute vectors. Product attributes (fabric, weave, colour, occasion) are cleaned up first, because similarity quality depends on them.' },
-        { n: '04', title: 'Similarity index', detail: 'The pgvector extension is enabled in Supabase and a product embedding is stored per item, giving similar-piece retrieval with no external vector service.' },
-        { n: '05', title: 'Candidate generation', detail: 'Candidates come from three sources: embedding similarity plus attribute match, curated pairings (later co-purchase pairs), and new or popular items. Cold-start items and new visitors are covered by the product-based and curated sources.' },
-        { n: '06', title: 'Ranking and rule filtering', detail: 'A weighted SQL score combines similarity, popularity, recency and return rate. Hard rules remove sold-out items and sizes, items already in the bag or already bought, and inactive products.' },
-        { n: '07', title: 'Serving route', detail: 'One read-only, cached API route returns the diversified, capped list. It fails soft: on error or timeout the page renders a curated fallback list instead of an empty row.' },
-        { n: '08', title: 'Measurement', detail: 'Impressions, clicks and add-to-bag rate are compared against a small holdout group that sees no recommendations, so lift is measured rather than assumed.' }
-      ],
-      diagram: {
-        src: 'assets/diagrams/sutra-atelier-recommendation-architecture.svg',
-        alt: 'Proposed recommendation architecture: behaviour collection, Supabase storage, feature preparation, pgvector index, candidate generation, ranking, serving route, measurement',
-        caption: 'Proposed future architecture — planned work, not implemented today.'
-      },
-      boundaries: [
-        'Customer and admin sessions are unchanged; the recommendation layer never touches session handling.',
-        'Refund and payout data is out of scope and must never be a signal.',
-        'Recommendations are additive: if the route is disabled, the storefront behaves exactly as it does today.'
-      ]
-    },
-
-    roadmap: [
-      { phase: 'Phase 0', title: 'Foundations', completed: true, detail: 'Add the behaviour events table and anonymous ID, clean up product attributes (fabric, weave, colour, occasion), and let admins pair pieces for "complete the look".' },
-      { phase: 'Phase 1', title: 'Rules and curation', completed: true, detail: 'Ship new arrivals, popular-in-category and admin-curated pairings. This establishes the baseline that later phases must beat.' },
-      { phase: 'Phase 2', title: 'Similar pieces', completed: true, detail: 'Embed product images and descriptions, enable pgvector, and show similar pieces on the product page. Compare against the Phase 1 baseline before replacing it.' },
-      { phase: 'Phase 3', title: 'Behaviour signals', completed: true, detail: 'Add "often bought together" once there are enough orders, and use per-product return rate as a ranking signal.' },
-      { phase: 'Phase 4', title: 'Personalisation', completed: true, detail: 'Rank by each shopper\'s history and add opt-in back-in-stock messaging, but only if the data volume supports it.' },
-      { phase: 'Phase 5', title: 'Production hardening', completed: true, detail: 'Close the outstanding items: server-validated admin authorization, audit logging, transactional notifications, and transactional stock and refund handling.' }
+    hardeningPending: [
+      'Rotate any exposed example secrets & enforce fail-fast check on SUPABASE_SERVICE_ROLE_KEY.',
+      'Audit all admin handlers (including legacy /api/admin/[resource]) for requireAdminUser enforcement.',
+      'Remove or restrict direct-table order creation fallback in favor of create_order RPC.',
+      'Add payment/webhook idempotency keys & broaden rate limiting (auth, OTP, register, coupons, newsletter, checkout).'
     ],
-
     risks: [
-      { risk: 'Data volume', detail: 'Behaviour-based recommendations need thousands of purchases to work well. The early phases deliberately lean on curation and product data so the feature is useful before that volume exists.' },
-      { risk: 'Privacy', detail: 'Event tracking needs a clear consent notice under India\'s DPDP Act. Events stay pseudonymous and never include addresses, phone numbers or payment details.' },
-      { risk: 'Build or buy', detail: 'Building inside Supabase keeps cost and stack simple. A hosted recommendation service is the alternative; the decision should wait until the Phase 1 baseline exists.' },
-      { risk: 'Brand feel', detail: 'A few well-chosen pieces suit a luxury store better than endless carousels, so administrators need a way to pin or block items.' },
-      { risk: 'Limited stock', detail: 'Limited-run pieces sell out, and recommending a sold-out item frustrates shoppers, so recommendations must always filter on live stock.' }
+      { risk: 'Fallback & schema drift', detail: 'Multiple follow-up SQL scripts exist alongside the initial migration; verify staging schema constraints and phase out the direct-table order fallback.' },
+      { risk: 'Cold-start purchase volume', detail: 'Early-stage co-purchase bundles can be sparse until order volume grows; mitigated cleanly via same-category companion fallbacks and curated pairings.' },
+      { risk: 'Provider dependencies', detail: 'Phone OTP, Twilio/MSG91 SMS, and Razorpay live settlement remain strictly configuration-dependent on deployment environment secrets.' }
+    ],
+    roadmap: [
+      {
+        phase: 'Security',
+        title: 'Section 15 Production Hardening',
+        detail: 'Confirm key rotation and fail-fast service-role checks, audit every admin handler, retire direct-table order fallback, add payment idempotency, and rate-limit auth/checkout endpoints.'
+      },
+      {
+        phase: 'Near-term',
+        title: 'Route Consolidation & Conflict-Aware Sync',
+        detail: 'Consolidate dynamic StorePage dispatch into explicit App Router pages, adopt a shared client/route validation schema, make cart sync conflict-aware between localStorage and Supabase, and move SMS/webhook retries to background jobs.'
+      },
+      {
+        phase: 'Medium-term',
+        title: 'Reservations, Shipping Webhooks & Full Audit',
+        detail: 'Add temporary inventory reservations for unpaid payment sessions, integrate carrier tracking webhooks, formalize tax/invoice numbering & refund workflows, and complete end-to-end admin audit coverage.'
+      },
+      {
+        phase: 'Long-term',
+        title: 'Modular Domain Boundaries & Measured Scaling',
+        detail: 'Split catalog, order, customer, payment, and notification modules cleanly as complexity scales, and add read replicas/search only after measuring traffic bottlenecks.'
+      }
     ]
   },
 
-  /* Ordered case-study outline. `kind` selects the renderer; `id` binds a
-   * section to a workflow entry where one exists. */
   sections: [
-    { id: 'overview',      kind: 'overview',     num: '01', label: 'Project overview' },
-    { id: 'features',      kind: 'features',     num: '02', label: 'Feature walkthrough' },
-    { id: 'stack',         kind: 'stack',        num: '03', label: 'Technology stack' },
-    { id: 'architecture',  kind: 'architecture', num: '04', label: 'System architecture' },
-    { id: 'database',      kind: 'database',     num: '05', label: 'Database design' },
-    { id: 'auth',          kind: 'workflow',     num: '06' },
-    { id: 'cart-checkout', kind: 'workflow',     num: '07' },
-    { id: 'payments',      kind: 'workflow',     num: '08' },
-    { id: 'security',      kind: 'security',     num: '09', label: 'Security' },
-    { id: 'deployment',    kind: 'deployment',   num: '10', label: 'Deployment architecture' },
-    { id: 'challenges',    kind: 'challenges',   num: '11', label: 'Technical challenges and solutions' },
-    { id: 'future',        kind: 'future',       num: '12', label: 'Future improvements' },
-    { id: 'proposed',      kind: 'proposed',     num: '13', label: 'Proposed future architecture' },
-    { id: 'roadmap',       kind: 'roadmap',      num: '14', label: 'Roadmap' }
+    { id: 'overview',        kind: 'overview',     num: '01', label: 'Project overview' },
+    { id: 'features',        kind: 'features',     num: '02', label: 'Feature & recommender walkthrough' },
+    { id: 'stack',           kind: 'stack',        num: '03', label: 'Technology stack' },
+    { id: 'architecture',    kind: 'architecture', num: '04', label: 'System architecture' },
+    { id: 'database',        kind: 'database',     num: '05', label: 'Data model & consistency (18 tables)' },
+    { id: 'auth',            kind: 'workflow',     num: '06' },
+    { id: 'recommendations', kind: 'workflow',     num: '07' },
+    { id: 'cart-checkout',   kind: 'workflow',     num: '08' },
+    { id: 'payments',        kind: 'workflow',     num: '09' },
+    { id: 'security',        kind: 'security',     num: '10', label: 'Security & hardening priorities' },
+    { id: 'deployment',      kind: 'deployment',   num: '11', label: 'Deployment, CI & operations' },
+    { id: 'challenges',      kind: 'challenges',   num: '12', label: 'Technical challenges & solutions' },
+    { id: 'future',          kind: 'future',       num: '13', label: 'Implemented vs planned hardening & evolution' },
+    { id: 'roadmap',         kind: 'roadmap',      num: '14', label: 'Hardening & evolution roadmap' }
   ]
 };
