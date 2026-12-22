@@ -28,7 +28,7 @@ const sandbox = { window: {} };
 vm.createContext(sandbox);
 ['data/profile.js', 'data/career.js', 'data/project-karmavriti.js',
  'data/project-sutra.js', 'data/project-deploydoctor.js', 'data/project-migratemate.js',
- 'data/project-designlens.js', 'data/projects.js'].forEach(function (f) {
+ 'data/project-designlens.js', 'data/project-pipelineforge.js', 'data/projects.js'].forEach(function (f) {
   try {
     vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
   } catch (e) {
@@ -73,8 +73,8 @@ if (CAREER) {
 const RENDERER_KINDS = ['overview', 'features', 'stack', 'architecture', 'workflow',
   'database', 'security', 'deployment', 'challenges', 'future', 'proposed', 'roadmap'];
 const PROJECTS = W.PORTFOLIO_PROJECTS;
-need(Array.isArray(PROJECTS) && PROJECTS.length === 5,
-  'window.PORTFOLIO_PROJECTS should contain 5 projects');
+need(Array.isArray(PROJECTS) && PROJECTS.length === 6,
+  'window.PORTFOLIO_PROJECTS should contain 6 projects');
 
 (PROJECTS || []).forEach(function (project) {
   const id = project.slug || project.name || '<unknown>';

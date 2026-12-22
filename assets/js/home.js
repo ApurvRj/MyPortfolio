@@ -60,7 +60,7 @@
   /* ------------------------------------------------------------ metrics -- */
   set('metrics', UI.metricStrip([
     { value: '3+ yrs', label: 'Enterprise commerce delivery', note: 'Infosys · Becton Dickinson' },
-    { value: '5', label: 'Shipped full-stack & AI products', note: 'Live applications' },
+    { value: '6', label: 'Shipped full-stack & AI products', note: 'Live applications' },
     { value: '4', label: 'GenAI & agentic products live', note: 'LangGraph · RAG · pgvector' },
     { value: '2028', label: 'MBA, IIT Patna', note: 'GenAI & Product Management' }
   ]));
@@ -78,7 +78,7 @@
     PROJECTS.forEach(function (p) {
       (p.categories || []).forEach(function (c) { if (cats.indexOf(c) === -1) cats.push(c); });
     });
-    var labels = { ai: 'Generative AI', fullstack: 'Full-stack', ecommerce: 'E-commerce' };
+    var labels = { ai: 'Generative AI', fullstack: 'Full-stack', ecommerce: 'E-commerce', devops: 'CI/CD & DevOps' };
     filters.innerHTML = '<button class="filter" aria-pressed="true" data-filter="all">All work</button>' +
       cats.map(function (c) {
         return '<button class="filter" aria-pressed="false" data-filter="' + esc(c) + '">' + esc(labels[c] || c) + '</button>';
