@@ -30,19 +30,19 @@
     <text class="mono" x="44" y="20" font-size="14" letter-spacing="1.4">PIPELINEFORGE</text>
   </g>
 
-  <text class="ttl" x="64" y="205" font-size="50">Deterministic CI/CD</text>
+  <text class="ttl" x="64" y="205" font-size="50">Verified CI/CD</text>
   <text class="ttl" x="64" y="266" font-size="50">from any repo.</text>
 
-  <text class="sub" x="64" y="318" font-size="19">Serverless tarball inspection, least-privilege YAML,</text>
-  <text class="sub" x="64" y="346" font-size="19">secret scanning, and safe branch editing with revert.</text>
+  <text class="sub" x="64" y="318" font-size="19">Manifest-grounded YAML with optional Groq LLM</text>
+  <text class="sub" x="64" y="346" font-size="19">refinement, SHA caching, and human-review gates.</text>
 
   <g transform="translate(64,392)">
     <rect class="card" width="184" height="46" rx="10"/>
-    <text class="mono" x="16" y="29" font-size="13">GH ACTIONS + HARNESS</text>
-    <rect class="card" x="196" width="166" height="46" rx="10"/>
-    <text class="mono2" x="212" y="29" font-size="13">TAR-SLIP SAFE</text>
-    <rect class="card" x="374" width="196" height="46" rx="10"/>
-    <text class="mono3" x="390" y="29" font-size="13">LIVE DIFF + REVERT</text>
+    <text class="mono" x="16" y="29" font-size="13">49 TESTS · 18/18 EVAL</text>
+    <rect class="card" x="196" width="182" height="46" rx="10"/>
+    <text class="mono2" x="212" y="29" font-size="13">GROQ + REPAIR LOOP</text>
+    <rect class="card" x="390" width="176" height="46" rx="10"/>
+    <text class="mono3" x="406" y="29" font-size="13">SHA CACHE + DIFF</text>
   </g>
 
   <g transform="translate(672,126)">
@@ -51,24 +51,24 @@
     <circle cx="22" cy="20" r="5" fill="#ffb4ab"/><circle cx="42" cy="20" r="5" fill="#38e8ff"/><circle cx="62" cy="20" r="5" fill="#4edea3"/>
     <text class="mono" x="86" y="25" font-size="12">POST /run &amp; /validate · FastAPI</text>
 
-    <text class="mono" x="24" y="82" font-size="12">$ fetch https://github.com/owner/repo (codeload)</text>
+    <text class="mono" x="24" y="82" font-size="12">$ fetch https://github.com/ApurvRj/migratemate</text>
     <rect x="24" y="98" width="418" height="1" fill="rgba(255,255,255,0.08)"/>
 
-    <circle cx="34" cy="128" r="5" fill="#38e8ff"/>
-    <text class="sub" x="50" y="133" font-size="13">Scan manifests · Py / Node / Java / Docker</text>
-    <circle cx="34" cy="164" r="5" fill="#4edea3"/>
-    <text class="sub" x="50" y="169" font-size="13">Synthesize least-privilege CI/CD YAML</text>
-    <circle cx="34" cy="200" r="5" fill="#38e8ff"/>
-    <text class="sub" x="50" y="205" font-size="13">SafeLoader + actionlint + secret scan</text>
+    <circle cx="34" cy="128" r="5" fill="#a3ff4d"/>
+    <text class="sub" x="50" y="133" font-size="13">Commit-SHA TTL cache · 900s LRU store</text>
+    <circle cx="34" cy="164" r="5" fill="#38e8ff"/>
+    <text class="sub" x="50" y="169" font-size="13">Scan manifests, evidence, lockfiles &amp; wrappers</text>
+    <circle cx="34" cy="200" r="5" fill="#a78bfa"/>
+    <text class="sub" x="50" y="205" font-size="13">Groq qwen3.8-27b refine + repair (or fallback)</text>
     <circle cx="34" cy="236" r="5" fill="#ffb020"/>
-    <text class="sub" x="50" y="241" font-size="13">Confidence gate · flag needs_human_review</text>
+    <text class="sub" x="50" y="241" font-size="13">SafeLoader + step keys + secret scan + gate</text>
 
     <rect x="24" y="268" width="418" height="112" rx="10" fill="#13161c" stroke="rgba(78,222,163,0.34)"/>
-    <text class="mono2" x="40" y="295" font-size="12">BRANCH COPY · VALIDATE IN 350ms</text>
-    <text class="sub" x="40" y="322" font-size="13">Immutable original snapshot + editable draft</text>
-    <text class="sub" x="40" y="344" font-size="13">Strict SSRF allowlist · 50 MB tarball cap</text>
-    <text class="sub" x="40" y="366" font-size="13">Edit · Original · Diff tabs · 1-click Revert</text>
+    <text class="mono2" x="40" y="295" font-size="12">LIVE WORKSPACE · REAL-TIME POST /validate</text>
+    <text class="sub" x="40" y="322" font-size="13">Edit · Original · Diff tabs + Reset to generated</text>
+    <text class="sub" x="40" y="344" font-size="13">Prompt-injection isolated &lt;repo_facts trusted=&quot;false&quot;&gt;</text>
+    <text class="sub" x="40" y="366" font-size="13">GH Actions + Harness (Experimental) · Vercel</text>
   </g>
 
-  <text class="mono" x="64" y="632" font-size="12">FASTAPI · PYTHON SERVERLESS · GITHUB TARBALL STREAM · SAFELOADER · ACTIONLINT · VERCEL</text>
+  <text class="mono" x="64" y="632" font-size="12">FASTAPI · PYTHON 3.11+ · GROQ LLM · ACTIONLINT / SCHEMA+SEMANTIC · SHA CACHE · VERCEL</text>
 </svg>
